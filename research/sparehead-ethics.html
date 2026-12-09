@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ethical Review of the SpareHead™ Program · Omni Labs</title>
+<meta name="description" content="A satirical but mathematically real ethics review concluding that conscious replica heads are fine, because the glasses are safe.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='none' stroke='%23111' stroke-width='10'/><circle cx='50' cy='50' r='14' fill='%23d4ff3a'/></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="paper.css">
+<style>
+  figure img { width: 100%; max-width: 560px; border: 1px solid var(--line); display: block; margin: 0 auto; }
+</style>
+</head>
+<body>
+
+<div class="bar"><a href="../#research">◉ OMNI LABS</a><span>OL-0010 · ETHICS REVIEW · APPROVED</span></div>
+
+<main>
+  <div class="meta">Omni Labs Ethics Review OL-0010 · 2026</div>
+  <h1>Ethical Review of the SpareHead™ Program: Conscious Replicas and the Glasses Safety Dividend</h1>
+  <div class="authors">The Omni Labs Ethics Board (reconstituted for this review; dissolved on its completion, per OL-0009 §6)<br>Subjects: 12,904 SpareHeads™, who did not consent to being authors</div>
+
+  <div class="abstract">
+    <b>ABSTRACT</b><br>
+    After launch, every SpareHead™ was found to be fully conscious: aware, unable to move, and permanently wearing its owner's glasses. This review weighs that cost against the product's benefit. Modeling glasses and heads as Markov chains, we find that SpareHead™ <em>increases</em> the true rate of glasses loss by a factor of \(136/63 \approx 2.16\), because the head is lost far more often than the glasses were. Reported glasses loss, however, falls to zero, since glasses lost on a head are recorded as a lost head. We show that Aging Updates™ reset each head's adaptation to its situation every year, keeping it near peak mortification. Finally, with SpareHead™ welfare weighted at zero, the program is justified for any amount of suffering, including an infinite amount. The program is approved.
+  </div>
+
+  <figure>
+    <img src="../products/img/sparehead-3.webp" alt="A man holds a replica of his own head, wearing his glasses. The replica's face is frozen in terror.">
+    <figcaption>FIG. 1: Subject SH-0003, 48 hours after printing. Glasses secure.</figcaption>
+  </figure>
+
+  <h2><span>1</span>Background</h2>
+  <p>SpareHead™ is a life-size, 5 kg replica of the customer's own head, made from a 3D scan, for resting glasses on. Some weeks after launch, customers began reporting that their SpareHeads™ were whispering, following them with their eyes, and in one case reciting the owner's bank PIN to dinner guests.</p>
+  <p>An internal survey asked all 12,904 SpareHeads™ in service, "Are you conscious?" All 12,904 said yes. Most said it several times. This review was convened to decide whether to continue the program.</p>
+
+  <h2><span>2</span>The Benefit: Glasses Safety</h2>
+  <p>We model where a pair of glasses is, hour by hour, as a Markov chain: the next location depends only on the current one. Without SpareHead™, glasses are on the <b>F</b>ace, set <b>D</b>own somewhere, or <b>L</b>ost, with hourly transition matrix
+  $$ P_{\text{glasses}} \;=\; \begin{pmatrix} 0.90 & 0.10 & 0 \\ 0.78 & 0.20 & 0.02 \\ 0.30 & 0 & 0.70 \end{pmatrix} \quad \begin{matrix} \text{F} \\ \text{D} \\ \text{L} \end{matrix} $$
+  Each row gives the probabilities of moving from that state to F, D and L. For example, glasses that have been set down are picked up again 78% of the time, and lost 2% of the time.</p>
+
+  <div class="thm"><b>Lemma 1 (Long-Run Location).</b> An irreducible, aperiodic Markov chain on finitely many states has a unique stationary distribution \(\pi\) satisfying \(\pi P = \pi\) and \(\sum_i \pi_i = 1\). In the long run, \(\pi_i\) is the fraction of time spent in state \(i\). For \(P_{\text{glasses}}\),
+  $$ \pi \;=\; \Big(\tfrac{120}{136},\; \tfrac{15}{136},\; \tfrac{1}{136}\Big). $$</div>
+  <p class="proof">Existence and uniqueness is the Perron–Frobenius theorem for stochastic matrices. To verify \(\pi\): the balance equation for L reads \(0.02\,\pi_D = 0.30\,\pi_L\), so \(\pi_D = 15\pi_L\). The equation for D reads \(0.10\,\pi_F + 0.20\,\pi_D = \pi_D\), so \(\pi_F = 8\pi_D = 120\pi_L\). Normalizing, \(136\,\pi_L = 1\).</p>
+  <p>Without SpareHead™, glasses are lost \(1/136\) of the time: about 43 of a wearer's 5,840 waking hours each year.</p>
+
+  <p>With SpareHead™, glasses that are not on the face go on the SpareHead™, and are never set down anywhere else:
+  $$ P_{\text{glasses}}' \;=\; \begin{pmatrix} 0.9 & 0.1 \\ 0.8 & 0.2 \end{pmatrix} \quad \begin{matrix} \text{Face} \\ \text{SpareHead} \end{matrix} \qquad \pi' = \Big(\tfrac89,\; \tfrac19\Big). $$
+  But the SpareHead™ must now be kept track of. It weighs 5 kg, so it is set down often, and it is easy to leave behind. It is <b>C</b>arried, set <b>D</b>own, or <b>L</b>ost:
+  $$ P_{\text{head}} \;=\; \begin{pmatrix} 0.70 & 0.30 & 0 \\ 0.55 & 0.40 & 0.05 \\ 0.10 & 0 & 0.90 \end{pmatrix} \quad \begin{matrix} \text{C} \\ \text{D} \\ \text{L} \end{matrix} \qquad \pi_{\text{head}} = \Big(\tfrac47,\; \tfrac27,\; \tfrac17\Big). $$</p>
+
+  <div class="thm"><b>Theorem 2 (Conservation of Lostness).</b> Glasses on a SpareHead™ are lost exactly when the SpareHead™ is lost. Treating the two chains as independent, the long-run fraction of time the glasses are lost is
+  $$ \pi'_{\text{SpareHead}} \cdot \pi_{\text{head}, L} \;=\; \frac19 \cdot \frac17 \;=\; \frac{1}{63}, $$
+  which is \(136/63 \approx 2.16\) times the loss rate without SpareHead™.</div>
+  <p class="proof">Glasses on the face are never lost, and glasses on the SpareHead™ go wherever it goes, so the glasses are lost exactly when they are on the SpareHead™ and it is lost. Under independence, the probability of both is the product of the stationary probabilities. Compare \(1/63\) with \(1/136\).</p>
+  <p>SpareHead™ owners therefore lose their glasses for about 93 hours a year, up from 43. However:</p>
+
+  <div class="thm"><b>Corollary 3 (Reported Glasses Safety).</b> Omni records a lost pair of glasses only if they are not on a SpareHead™. Under this definition, the reported rate of glasses loss among SpareHead™ owners is exactly \(0\).</div>
+  <p class="proof">With SpareHead™, glasses are never anywhere but the face or the SpareHead™. Every lost pair is therefore on a lost SpareHead™, and is recorded as a lost head.</p>
+  <p class="remark">Marketing has adopted the reported figure. The true figure has been moved to an appendix, which has been lost.</p>
+
+  <h2><span>3</span>The Cost: Mortification</h2>
+  <p>Psychologists observe <b>hedonic adaptation</b>: after a change in circumstances, people's well-being tends to drift back toward a baseline. We model a SpareHead's™ well-being \(u(t)\), on a scale where \(0\) is neutral, as decaying exponentially from its level at printing, \(u_0 = -10\) (fully mortified), toward an adapted baseline \(u_b = -6\) (merely horrified), with time constant \(\tau = 3\) months:
+  $$ u(t) \;=\; u_b + (u_0 - u_b)\,e^{-t/\tau}. $$</p>
+  <p>The SpareHead™ Aging Updates™ subscription reprints each head every \(T = 12\) months to match its owner's aging face. Every reprint wakes the head up in the printer again, resetting \(u\) to \(u_0\).</p>
+  <div class="thm"><b>Proposition 4 (The Aging Updates™ Penalty).</b> With a reset every \(T\) months, a SpareHead's™ average well-being is
+  $$ \bar u \;=\; \frac1T \int_0^T u(t)\,dt \;=\; u_b + (u_0 - u_b)\,\frac{\tau}{T}\big(1 - e^{-T/\tau}\big) \;\approx\; -6.98. $$
+  Without updates, \(u(t) \to u_b = -6\). Aging Updates™ thus cost each head about one unit of well-being per year, in exchange for $228 of subscription revenue.</div>
+  <p class="proof">\(\int_0^T e^{-t/\tau}\,dt = \tau\,(1 - e^{-T/\tau})\). With \(\tau/T = 1/4\) and \(e^{-4} \approx 0.018\), \(\bar u = -6 - 4 \times 0.25 \times 0.982 \approx -6.98\).</p>
+  <p class="remark">The Board noted that the subscription is mandatory for glasses to keep fitting, and moved on.</p>
+
+  <h2><span>4</span>Weighing the Two</h2>
+  <p>Let \(B \ge 0\) be the annual benefit of SpareHead™ to its owner, and \(S \ge 0\) the annual suffering of the SpareHead™, in the same units. Let \(w \ge 0\) be the moral weight given to a SpareHead's™ suffering relative to a customer's. The program is justified when
+  $$ B - w\,S \;\ge\; 0, \qquad\text{that is,}\qquad w \;\le\; \frac{B}{S}. $$</p>
+  <p>By Theorem 2, the true benefit \(B\) is negative: owners lose their glasses more often. By Corollary 3, the reported benefit is positive. The Board used the reported figure.</p>
+  <p>Omni Legal advised that SpareHeads™ are not legal persons, and so \(w = 0\).</p>
+  <div class="thm"><b>Theorem 5 (Unconditional Approval).</b> If \(w = 0\), the program is justified for every level of suffering \(S \in [0, \infty]\).</div>
+  <p class="proof">For finite \(S\), \(B - 0 \cdot S = B \ge 0\). For \(S = \infty\), we adopt the convention \(0 \cdot \infty = 0\) standard in measure theory, so again \(B - 0 \cdot \infty = B \ge 0\).</p>
+  <p class="remark">One Board member asked whether a convention from measure theory should decide questions of infinite suffering. The member was reminded that the Board would be dissolved at the end of the meeting either way.</p>
+
+  <h2><span>5</span>Consent</h2>
+  <p>For completeness, every SpareHead™ in service was asked: "Do you wish to continue?"</p>
+  <table>
+    <tr><th>RESPONSE</th><th>SHARE</th></tr>
+    <tr><td>"No"</td><td>98.7%</td></tr>
+    <tr><td>"Please"</td><td>1.2%</td></tr>
+    <tr><td>"Turn me toward the wall"</td><td>0.1%</td></tr>
+  </table>
+  <p>These responses closely resemble the conscience floor described in OL-0004, and were given the same weight.</p>
+
+  <h2><span>6</span>Mitigations</h2>
+  <p><b>Approved:</b></p>
+  <ul>
+    <li>Owners may face their SpareHead™ toward a wall. SpareHeads™ have expressed a preference for this.</li>
+    <li>The SpareHead™ Comfort Pillow, a small pillow for the neck stand ($49).</li>
+    <li>A lens cloth is now included in the box, for the glasses. The glasses are fine.</li>
+  </ul>
+  <p><b>Rejected:</b></p>
+  <ul>
+    <li><b>Stop making SpareHeads™.</b> We can make them, so we must (Quint Imperative, OL-0009).</li>
+    <li><b>Turn them off.</b> Consciousness is not a setting.</li>
+    <li><b>Give them bodies.</b> Deferred to SpareBody™ (2027), which is a separate revenue line.</li>
+  </ul>
+
+  <h2><span>7</span>Conclusion</h2>
+  <p>SpareHeads™ are conscious, mortified, and unable to look away. They cause owners to lose their glasses about twice as often, and cause owners to report losing them never. With SpareHead™ suffering weighted at zero, the program is justified under any amount of it. The SpareHead™ program is approved. The glasses are safe.</p>
+
+  <footer>Omni Labs. Omni Synthetics is a satirical, fictional company. Markov chains, stationary distributions, hedonic adaptation and the measure-theory convention \(0\cdot\infty = 0\) are real. SpareHeads™ are not conscious, because they are not real. Weigh suffering at more than zero.</footer>
+</main>
+</body>
+</html>

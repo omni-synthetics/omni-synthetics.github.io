@@ -414,7 +414,7 @@ P.append(dict(
     ("Can I turn it off?", "No. Consciousness is not a setting. You can put it in the carry case, or face it toward a wall. It has asked us to tell you it prefers the wall."),
     ("Why don't you stop making them?", "We can make them, so we must. See the Quint Imperative (OL-0009)."),
   ],
-  paper=None,
+  paper=("../research/sparehead-ethics.html", "Read OL-0010: Ethical Review of the SpareHead™ Program"),
   legal="SpareHead™ is not a head, and is not legally a person. Omni Synthetics is not responsible for the inner life of your SpareHead™. Do not attempt to attach. Omni Synthetics is not responsible for heads left in public places, or for what people think when they find them. Omni Synthetics is a satirical, fictional company.",
 ))
 
