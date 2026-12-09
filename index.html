@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omni Synthetics: Synthesizing Everything. Improving Nothing.</title>
+<meta name="description" content="Omni Synthetics is a satirical fictional megacorporation.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='none' stroke='%23111' stroke-width='10'/><circle cx='50' cy='50' r='14' fill='%23d4ff3a'/></svg>">
+<style>
+  :root {
+    --ink: #0e0f12;
+    --paper: #f4f3ef;
+    --muted: #6b6d73;
+    --line: #d9d7d0;
+    --acid: #d4ff3a;
+    --warn: #ff4b2b;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--paper); color: var(--ink); line-height: 1.5; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .mono { font-family: var(--mono); }
+
+  /* ticker */
+  .ticker { background: var(--ink); color: var(--acid); font-family: var(--mono); font-size: 13px; overflow: hidden; white-space: nowrap; padding: 8px 0; }
+  .ticker-track { display: inline-block; animation: scroll 40s linear infinite; }
+  .ticker span { margin-right: 48px; }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* nav */
+  nav { border-bottom: 1px solid var(--line); background: var(--paper); position: sticky; top: 0; z-index: 10; }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .18em; font-size: 15px; text-decoration: none; }
+  .logo svg { width: 28px; height: 28px; }
+  nav ul { display: flex; gap: 28px; list-style: none; font-size: 14px; }
+  nav ul a { text-decoration: none; color: var(--muted); }
+  nav ul a:hover { color: var(--ink); }
+
+  /* hero */
+  .hero { padding: 120px 0 96px; border-bottom: 1px solid var(--line); }
+  .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
+  .hero h1 { font-size: clamp(44px, 7vw, 96px); line-height: .98; letter-spacing: -.03em; font-weight: 800; max-width: 14ch; }
+  .hero h1 em { font-style: normal; background: var(--acid); padding: 0 .12em; }
+  .hero p { font-size: 20px; color: var(--muted); max-width: 52ch; margin-top: 28px; }
+  .cta { display: inline-block; margin-top: 40px; background: var(--ink); color: var(--paper); padding: 16px 28px; text-decoration: none; font-weight: 600; border: 0; font-size: 16px; cursor: pointer; }
+  .cta:hover { background: #2a2c31; }
+  .fine { font-size: 11px; color: var(--muted); margin-top: 12px; font-family: var(--mono); }
+
+  section { padding: 96px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: clamp(32px, 4vw, 48px); letter-spacing: -.02em; line-height: 1.05; margin-bottom: 12px; }
+  .sub { color: var(--muted); max-width: 60ch; margin-bottom: 48px; }
+
+  /* products */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .card { background: var(--paper); padding: 32px; display: flex; flex-direction: column; gap: 14px; }
+  .card .icon { font-size: 44px; line-height: 1; }
+  .card h3 { font-size: 22px; letter-spacing: -.01em; }
+  .card .tag { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .card p { color: #3a3c42; flex: 1; }
+  .card .price { font-family: var(--mono); font-size: 14px; }
+  .card button { align-self: flex-start; background: none; border: 1px solid var(--ink); padding: 10px 18px; font: inherit; font-size: 14px; cursor: pointer; }
+  .card button:hover { background: var(--ink); color: var(--paper); }
+  .card button.done { background: var(--acid); border-color: var(--acid); color: var(--ink); cursor: default; }
+  .feature { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; background: var(--ink); color: var(--paper); }
+  .feature p { color: #b9bbc2; }
+  .feature .tag { color: var(--acid); }
+  .feature button { border-color: var(--acid); color: var(--acid); }
+  .feature button:hover { background: var(--acid); color: var(--ink); }
+  .stake { font-family: var(--mono); border: 1px solid #2c2e34; padding: 24px; align-self: center; }
+  .stake .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #2c2e34; font-size: 14px; }
+  .stake .row:last-child { border: 0; }
+  .stake .val { color: var(--acid); }
+  .breath { height: 8px; background: #2c2e34; margin-top: 16px; overflow: hidden; }
+  .breath div { height: 100%; width: 0; background: var(--acid); transition: width .15s; }
+
+  /* founder */
+  .founder { display: grid; grid-template-columns: 280px 1fr; gap: 56px; align-items: start; }
+  .portrait { aspect-ratio: 3/4; background: repeating-linear-gradient(135deg, #e4e2db 0 10px, #ecebe5 10px 20px); border: 1px solid var(--line); display: flex; align-items: flex-end; padding: 16px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  blockquote { font-size: 26px; line-height: 1.35; letter-spacing: -.01em; }
+  .sig { margin-top: 24px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+
+  /* investors */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: 48px; }
+  .stat { background: var(--paper); padding: 28px; }
+  .stat b { display: block; font-size: 36px; letter-spacing: -.02em; }
+  .stat span { font-size: 13px; color: var(--muted); }
+  .chart { border: 1px solid var(--line); padding: 24px; background: #fff; }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .chart .caption { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 12px; }
+
+  /* careers */
+  .jobs { border-top: 1px solid var(--ink); }
+  .job { display: grid; grid-template-columns: 1fr 200px 160px; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .job h4 { font-size: 18px; }
+  .job p { color: var(--muted); font-size: 14px; }
+  .job .loc { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .job a { font-size: 14px; text-align: right; }
+
+  footer { padding: 64px 0; font-size: 13px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+  footer strong { color: var(--ink); letter-spacing: .18em; }
+
+  /* consent */
+  .consent { position: fixed; bottom: 24px; left: 24px; right: 24px; max-width: 560px; background: var(--ink); color: var(--paper); padding: 20px 24px; font-size: 14px; display: flex; gap: 20px; align-items: center; z-index: 20; box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+  .consent button { background: var(--acid); border: 0; padding: 10px 16px; font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .consent.hide { display: none; }
+
+  @media (max-width: 820px) {
+    nav ul { display: none; }
+    .feature, .founder { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .job { grid-template-columns: 1fr; gap: 4px; }
+    .job a { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="ticker"></div>
+</div>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="50" cy="50" r="14" fill="#d4ff3a"/></svg>
+      OMNI SYNTHETICS
+    </a>
+    <ul>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#founder">Leadership</a></li>
+      <li><a href="#investors">Investors</a></li>
+      <li><a href="#careers">Careers</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Est. Before You Were Asked</div>
+    <h1>Synthesizing everything. <em>Improving nothing.</em></h1>
+    <p>For decades, Omni Synthetics has taken the things you already had and made them again, at scale, with a subscription. We don't solve problems. We productize them.</p>
+    <a class="cta" href="#products">Browse the Portfolio</a>
+    <div class="fine">By scrolling, you have agreed to scroll.</div>
+  </div>
+</header>
+
+<section id="products">
+  <div class="wrap">
+    <div class="eyebrow">Product Portfolio</div>
+    <h2>Innovation, unrequested.</h2>
+    <p class="sub">Every Omni product is engineered to occupy a need you did not have until now. All sales are final. All returns are also final.</p>
+
+    <div class="grid">
+      <div class="card feature">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="icon">🍼</div>
+          <div class="tag">Flagship · Web3 Dairy</div>
+          <h3>milc</h3>
+          <p>The world's first ergonomic keyboard milk bottle. Blow into it to control the flow. Every exhale is cryptographically verified and staked to the Ethereum network. Drink responsibly. Stake irresponsibly.</p>
+          <div class="price">Ξ 0.42 + gas + breath</div>
+          <button id="blow">Hold to Blow</button>
+        </div>
+        <div class="stake">
+          <div class="row"><span>Breaths staked</span><span class="val" id="breaths">0</span></div>
+          <div class="row"><span>Milk dispensed</span><span class="val" id="milk">0.00 mL</span></div>
+          <div class="row"><span>Rewards earned</span><span class="val" id="eth">Ξ 0.000000</span></div>
+          <div class="row"><span>Lung validator status</span><span class="val" id="status">IDLE</span></div>
+          <div class="breath"><div id="bar"></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="icon">🧦</div>
+        <div class="tag">Apparel · Logistics</div>
+        <h3>PantrySock™</h3>
+        <p>Your socks have been wasting their storage potential for centuries. PantrySock features an integrated food compartment, holding up to one (1) granola bar per foot. Snack where you stand.</p>
+        <div class="price">$89.99 / pair / month</div>
+        <button class="buy">Add to Cart</button>
+      </div>
+
+      <div class="card">
+        <div class="icon">🧻</div>
+        <div class="tag">Home · Sustainability</div>
+        <h3>ReNapkin™</h3>
+        <p>Reusable silicone napkins. They do not absorb the mess. They redistribute it, more evenly, across a larger surface area. Infinitely reusable. Infinitely.</p>
+        <div class="price">$34.00 · Set of 4</div>
+        <button class="buy">Add to Cart</button>
+      </div>
+
+      <div class="card">
+        <div class="icon">⏳</div>
+        <div class="tag">Software · Experience</div>
+        <h3>OmniWait™</h3>
+        <p>Adds a premium loading bar to things that have already loaded. Because instant feels cheap. Enterprise tier includes a spinning circle.</p>
+        <div class="price">$12 / seat / month</div>
+        <button class="buy">Add to Cart</button>
+      </div>
+
+      <div class="card">
+        <div class="icon">🫁</div>
+        <div class="tag">Atmospherics</div>
+        <h3>SynthAir Pro</h3>
+        <p>Ambient air, synthesized from regular air. Now with 4% less oxygen, for a breathing experience that is uniquely yours, under license.</p>
+        <div class="price">$4.99 / inhale</div>
+        <button class="buy">Add to Cart</button>
+      </div>
+
+      <div class="card">
+        <div class="icon">🔔</div>
+        <div class="tag">Software · Engagement</div>
+        <h3>Omni Notify™</h3>
+        <p>Notifies you that you have been notified. Optional add-on notifies you of the notification about the notification.</p>
+        <div class="price">Free (you are the product)</div>
+        <button class="buy">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="founder">
+  <div class="wrap founder">
+    <div class="portrait">IMAGE RESTRICTED · CLEARANCE LEVEL 9</div>
+    <div>
+      <div class="eyebrow">A Message From Our Founder &amp; Eternal CEO</div>
+      <blockquote>"When I founded Omni Synthetics in my mother's garage, which we have since acquired, I asked a simple question: what if everything already existed, but worse, and cost more? Today, that question is our answer."</blockquote>
+      <div class="sig">Dr. Halvard Quint · Founder, CEO, Chairman, and Sole Voting Shareholder</div>
+    </div>
+  </div>
+</section>
+
+<section id="investors">
+  <div class="wrap">
+    <div class="eyebrow">Investor Relations</div>
+    <h2>Number go up.</h2>
+    <p class="sub">Omni Synthetics delivered record results this quarter, as it has every quarter, by definition.</p>
+    <div class="stats">
+      <div class="stat"><b>$4.8T</b><span>Revenue (projected, felt)</span></div>
+      <div class="stat"><b>0</b><span>Problems solved</span></div>
+      <div class="stat"><b>112%</b><span>Market share</span></div>
+      <div class="stat"><b>1</b><span>Employees (pending synthesis)</span></div>
+    </div>
+    <div class="chart">
+      <svg viewBox="0 0 800 260" role="img" aria-label="Chart: shareholder value rises while product usefulness stays at zero">
+        <line x1="40" y1="230" x2="780" y2="230" stroke="#d9d7d0"/>
+        <line x1="40" y1="20" x2="40" y2="230" stroke="#d9d7d0"/>
+        <polyline fill="none" stroke="#0e0f12" stroke-width="3" points="40,220 140,210 240,195 340,170 440,140 540,100 640,60 740,22 780,10"/>
+        <polyline fill="none" stroke="#ff4b2b" stroke-width="3" stroke-dasharray="6 6" points="40,229 780,229"/>
+        <text x="600" y="52" font-family="monospace" font-size="13" fill="#0e0f12">Shareholder value</text>
+        <text x="560" y="218" font-family="monospace" font-size="13" fill="#ff4b2b">Usefulness of products</text>
+      </svg>
+      <div class="caption">FIG. 1: Past performance is a guarantee of future results.</div>
+    </div>
+  </div>
+</section>
+
+<section id="careers">
+  <div class="wrap">
+    <div class="eyebrow">Careers</div>
+    <h2>You may already work here.</h2>
+    <p class="sub">Please check your badge. Benefits include unlimited PTO (non-redeemable), a competitive salary (we compete to lower it), and a seat at the table (table sold separately).</p>
+    <div class="jobs">
+      <div class="job"><div><h4>Senior Napkin Smear Engineer</h4><p>Ensure every mess reaches its full surface potential.</p></div><div class="loc">ReNapkin · On-site</div><a href="#careers" class="apply">Apply →</a></div>
+      <div class="job"><div><h4>Head of Lung Validation</h4><p>Audit exhalations for consensus. Strong cardio required.</p></div><div class="loc">milc · Remote (breathing)</div><a href="#careers" class="apply">Apply →</a></div>
+      <div class="job"><div><h4>Sock Capacity Strategist</h4><p>Find new snack volume in existing footwear.</p></div><div class="loc">PantrySock · Hybrid</div><a href="#careers" class="apply">Apply →</a></div>
+      <div class="job"><div><h4>Chief Notification Notifier</h4><p>Notify notifiers. Report to the VP of Being Reported To.</p></div><div class="loc">Omni Notify · Always On</div><a href="#careers" class="apply">Apply →</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><strong>◉ OMNI SYNTHETICS</strong><br>We were always here.</div>
+    <div>Omni Synthetics is a satirical, fictional company.<br>Any resemblance to real megacorporations is, unfortunately, inevitable.</div>
+    <div>© Forever Omni Synthetics. All rights reserved, including yours.</div>
+  </div>
+</footer>
+
+<div class="consent" id="consent">
+  <div>We use cookies, and also your biometric data, to improve our experience of you.</div>
+  <button id="accept">I Already Agreed</button>
+</div>
+
+<script>
+  // ticker
+  const items = [
+    "OMNI ▲ 4,812.07 (+∞%)", "MILC ▲ 0.42 Ξ", "SOCK ▲ 89.99", "NAPKIN ▼ ABSORBENCY 0.00",
+    "AIR ▲ 4.99/INHALE", "USEFULNESS ━ 0.00", "CONSENT ▲ ASSUMED", "WAIT ▲ 100%"
+  ];
+  const t = document.getElementById("ticker");
+  t.innerHTML = [...items, ...items].map(s => `<span>${s}</span>`).join("");
+
+  // consent
+  document.getElementById("accept").onclick = () => document.getElementById("consent").classList.add("hide");
+
+  // add to cart
+  const lines = ["Added. Cannot be removed.", "Added twice.", "Subscribed.", "Billed.", "Shipped (to you, recurring)."];
+  document.querySelectorAll(".buy").forEach((b, i) => {
+    b.onclick = () => { b.textContent = lines[i % lines.length]; b.classList.add("done"); };
+  });
+
+  // apply
+  document.querySelectorAll(".apply").forEach(a => {
+    a.onclick = e => { e.preventDefault(); a.textContent = "Already hired ✓"; };
+  });
+
+  // milc blow simulator
+  const blow = document.getElementById("blow"), bar = document.getElementById("bar");
+  const el = id => document.getElementById(id);
+  let breaths = 0, milk = 0, eth = 0, timer = null, power = 0;
+  function tick() {
+    power = Math.min(100, power + 6);
+    milk += power * 0.04;
+    eth += power * 0.0000007;
+    bar.style.width = power + "%";
+    el("milk").textContent = milk.toFixed(2) + " mL";
+    el("eth").textContent = "Ξ " + eth.toFixed(6);
+    el("status").textContent = power > 80 ? "HYPERVENTILATING" : "STAKING";
+  }
+  function start(e) { e.preventDefault(); if (timer) return; breaths++; el("breaths").textContent = breaths; timer = setInterval(tick, 100); blow.textContent = "Blowing…"; }
+  function stop() { if (!timer) return; clearInterval(timer); timer = null; power = 0; bar.style.width = "0"; el("status").textContent = "IDLE"; blow.textContent = "Hold to Blow"; }
+  blow.addEventListener("mousedown", start);
+  blow.addEventListener("touchstart", start);
+  ["mouseup", "mouseleave", "touchend"].forEach(ev => blow.addEventListener(ev, stop));
+</script>
+</body>
+</html>
