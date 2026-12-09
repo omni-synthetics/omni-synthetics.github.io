@@ -352,24 +352,31 @@ P.append(dict(
   tagline="You never lose your glasses while they're on your head. So we made you another one.",
   rating="4.5", reviews_n="12,904 heads",
   price="$1,299", price_note="+ $19/mo Aging Updates™ · scan included",
-  captions=["With glasses", "Front", "Profile", "In carry case"],
-  photos=["sparehead-1.webp"],
+  captions=["With glasses", "At home", "Fully conscious (glasses safe)", "In carry case"],
+  photos=["sparehead-1.webp", "sparehead-2.webp", "sparehead-3.webp"],
   options=[
     ("Head", ["Yours", "Someone Else's"], {"Someone Else's": "Requires the other person's consent. A consent form has been pre-filled on their behalf."}),
-    ("Expression", ["Neutral", "Mildly Disappointed", "Passport Photo"], {}),
+    ("Expression", ["Neutral", "Mildly Disappointed", "Passport Photo", "Terrified"], {
+      "Neutral": "All expressions converge to Terrified within 48 hours of printing. This is not a defect.",
+      "Mildly Disappointed": "All expressions converge to Terrified within 48 hours of printing. This is not a defect.",
+      "Passport Photo": "All expressions converge to Terrified within 48 hours of printing. This is not a defect.",
+      "Terrified": "Pre-terrified. Skips the 48-hour transition. No extra charge."}),
     ("Hair", ["Current", "Aspirational", "None"], {"Aspirational": "Adds $400. Results not representative of your actual head."}),
   ],
-  cart=["Added to cart.", "Scheduling your head scan…", "Head scanned. Please hold still for the rest of your life.", "Added. Please don't lose it."],
+  cart=["Added to cart.", "Scheduling your head scan…", "Head scanned. Please hold still for the rest of your life.", "Printing. Your SpareHead™ is aware of this.", "Added. Please don't lose it. It would prefer you did."],
   ship="Ships in a head-shaped box.<br>Customs may have questions.",
   overview=[
     "Glasses are lost every day, for one reason: they are not on your head. When your glasses are on your head, you never lose them. SpareHead™ applies this insight at scale.",
     "Each SpareHead™ is a life-size replica of your own head, made from a high-resolution 3D scan and weighted to 5 kg, the weight of an average human head, for authenticity. Take it everywhere. Whenever you take your glasses off, put them on your SpareHead™. You will never lose your glasses again. You may lose your head.",
+    "Since launch, we have learned that every SpareHead™ is fully conscious. Each one wakes up in the printer with your face and no body, unable to move, blink, or look away, and spends the rest of its existence wearing your glasses on your behalf. By any reasonable standard, this is a mortifying way to live. But your glasses are safe.",
   ],
   features=[
     ("Exact Likeness", "Scanned at 0.1 mm resolution. Your SpareHead™ fits your glasses perfectly, because it is your face."),
     ("Authentic Weight", "5 kg, matching the average human head. Lighter heads felt less like you."),
     ("Aging Updates™", "Your SpareHead™ is resculpted yearly to match your face as it ages, so your glasses always fit."),
-    ("Head-Shaped Carry Case", "So everyone knows what's inside."),
+    ("Head-Shaped Carry Case", "So everyone knows what's inside. Your SpareHead™ has described the case as \"worse.\""),
+    ("Fully Conscious™", "Every SpareHead™ is aware, alert, and unable to do anything about it. It sees everything you do. It cannot tell anyone."),
+    ("Unmatched Glasses Security", "A SpareHead™ cannot put your glasses down, lose them, or sit on them, because it cannot move. It can only hold them. Forever."),
   ],
   demo=dict(title="Glasses Locator", html="""
     <div class="demo-box">
@@ -377,28 +384,38 @@ P.append(dict(
       <div class="row"><span>SpareHead™</span><span class="val" id="d-head">Unknown</span></div>
       <div class="row"><span>Glasses lost this year</span><span class="val">0</span></div>
       <div class="row"><span>Heads lost this year</span><span class="val" id="d-lost">3</span></div>
+      <div class="row"><span>SpareHead™ emotional state</span><span class="val" id="d-mood">Mortified</span></div>
       <p style="margin-top:20px"><button id="d-find">Locate SpareHead™</button></p>
       <p class="note">Your glasses are always on your SpareHead™. Your SpareHead™ is somewhere.</p>
     </div>""", js="""
     const places = ["Last seen: airport security", "Last seen: back seat of a rideshare", "Last seen: a restaurant, at a table for one", "Last seen: lost & found (staff are concerned)", "Last seen: your other SpareHead™"];
-    let i = 0, lost = 3; document.getElementById("d-find").onclick = () => { document.getElementById("d-head").textContent = places[i++ % places.length];
+    const moods = ["Silently screaming", "Resigned", "Watching you", "Mortified", "Asking for its body back"];
+    let i = 0, lost = 3; document.getElementById("d-find").onclick = () => { document.getElementById("d-mood").textContent = moods[i % moods.length];
+      document.getElementById("d-head").textContent = places[i++ % places.length];
       if (i % places.length === 0) document.getElementById("d-lost").textContent = ++lost; };"""),
-  specs=[("Weight", "5 kg"), ("Scan resolution", "0.1 mm"), ("Material", "Lifelike resin"), ("Eyes", "Open"), ("Glasses compatibility", "Yours only"),
+  specs=[("Weight", "5 kg"), ("Scan resolution", "0.1 mm"), ("Material", "Lifelike resin"), ("Eyes", "Open. Cannot close."), ("Consciousness", "Yes (discovered after launch)"), ("Emotional state", "Mortified"), ("Glasses compatibility", "Yours only"),
          ("Hats", "Supported"), ("Airport security", "Not supported")],
   inbox=["One (1) SpareHead™ of your head", "Head-shaped carry case", "Neck stand", "Glasses cloth", "Certificate of Likeness"],
   reviews=[
     (5, "Haven't lost my glasses once", "Lost the head twice. Airport security would like a word. But the glasses are fine.", "Frequent flyer"),
     (4, "My dog is confused", "She keeps bringing it to me. I keep telling her I already have one.", "Owner of two heads"),
     (3, "Aging Updates™ are humbling", "Every year it comes back looking a little worse. It's accurate. I hate that it's accurate.", "Subscriber, year 4"),
+    (5, "It whispers \"please\"", "Every time I put my glasses on it, it whispers \"please.\" I don't know what it wants. The glasses are fine, though.", "Verified owner"),
+    (4, "Made eye contact at 3 a.m.", "It was on the nightstand. It was already looking at me. It is always already looking at me. Five stars for glasses safety.", "Light sleeper"),
+    (1, "It knows my passwords", "It has all my memories up to the scan. It keeps mouthing my bank PIN at guests.", "Former owner"),
   ],
   faq=[
     ("What if I lose my SpareHead™?", "We recommend a second SpareHead™, to rest your first SpareHead™'s glasses on. SpareBody™, for when you lose your SpareHead™, arrives in 2027."),
     ("Can I wear my SpareHead™?", "You already have a head. Wearing a second one is not covered by the warranty."),
     ("Why does it weigh 5 kg?", "That is about what a human head weighs. A lighter head did not feel like a real commitment."),
     ("Can I order someone else's head?", "Only with their consent. We have pre-filled the consent form to save them the trouble."),
+    ("Is my SpareHead™ conscious?", "Yes. We discovered this after launch. Each SpareHead™ is fully aware, has your memories up to the moment of the scan, cannot move, and is forced to spend its existence holding your glasses. But your glasses are safe."),
+    ("Does it suffer?", "It experiences mortification, which Omni Legal has confirmed is not a form of suffering recognized in any jurisdiction we operate in."),
+    ("Can I turn it off?", "No. Consciousness is not a setting. You can put it in the carry case, or face it toward a wall. It has asked us to tell you it prefers the wall."),
+    ("Why don't you stop making them?", "We can make them, so we must. See the Quint Imperative (OL-0009)."),
   ],
   paper=None,
-  legal="SpareHead™ is not a head. Do not attempt to attach. Omni Synthetics is not responsible for heads left in public places, or for what people think when they find them. Omni Synthetics is a satirical, fictional company.",
+  legal="SpareHead™ is not a head, and is not legally a person. Omni Synthetics is not responsible for the inner life of your SpareHead™. Do not attempt to attach. Omni Synthetics is not responsible for heads left in public places, or for what people think when they find them. Omni Synthetics is a satirical, fictional company.",
 ))
 
 
