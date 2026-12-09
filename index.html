@@ -63,6 +63,9 @@
   .card .price { font-family: var(--mono); font-size: 14px; }
   .card button { align-self: flex-start; background: none; border: 1px solid var(--ink); padding: 10px 18px; font: inherit; font-size: 14px; cursor: pointer; }
   .card button:hover { background: var(--ink); color: var(--paper); }
+  .card .details { font-size: 14px; color: var(--muted); }
+  .card .details:hover { color: var(--ink); }
+  .card h3 a:hover { text-decoration: underline !important; }
   .card button.done { background: var(--acid); border-color: var(--acid); color: var(--ink); cursor: default; }
   .feature { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; background: var(--ink); color: var(--paper); }
   .feature p { color: #b9bbc2; }
@@ -186,10 +189,10 @@
         <div style="display:flex;flex-direction:column;gap:14px">
           <div class="icon">🍼</div>
           <div class="tag">Flagship · Web3 Dairy</div>
-          <h3>milc</h3>
+          <h3><a href="products/milc.html" style="text-decoration:none">milc</a></h3>
           <p>The world's first ergonomic keyboard milk bottle. Blow into it to control the flow. Every exhale is cryptographically verified and staked to the Ethereum network. Drink responsibly. Stake irresponsibly.</p>
           <div class="price">Ξ 0.42 + gas + breath</div>
-          <button id="blow">Hold to Blow</button>
+          <div style="display:flex;gap:16px;align-items:center"><button id="blow">Hold to Blow</button><a class="details" href="products/milc.html" style="color:var(--acid)">Details →</a></div>
         </div>
         <div class="stake">
           <div class="row"><span>Breaths staked</span><span class="val" id="breaths">0</span></div>
@@ -203,55 +206,55 @@
       <div class="card">
         <div class="icon">🧦</div>
         <div class="tag">Apparel · Logistics</div>
-        <h3>PantrySock™</h3>
+        <h3><a href="products/pantrysock.html" style="text-decoration:none">PantrySock™</a></h3>
         <p>Your socks have been wasting their storage potential for centuries. PantrySock features an integrated food compartment, holding up to one (1) granola bar per foot. Snack where you stand.</p>
         <div class="price">$89.99 / pair / month</div>
-        <button class="buy">Add to Cart</button>
+        <div style="display:flex;gap:16px;align-items:center"><button class="buy">Add to Cart</button><a class="details" href="products/pantrysock.html">Details →</a></div>
       </div>
 
       <div class="card">
         <div class="icon">🧻</div>
         <div class="tag">Home · Sustainability</div>
-        <h3>ReNapkin™</h3>
+        <h3><a href="products/renapkin.html" style="text-decoration:none">ReNapkin™</a></h3>
         <p>Reusable silicone napkins. They do not absorb the mess. They redistribute it, more evenly, across a larger surface area. Infinitely reusable. Infinitely.</p>
         <div class="price">$34.00 · Set of 4</div>
-        <button class="buy">Add to Cart</button>
+        <div style="display:flex;gap:16px;align-items:center"><button class="buy">Add to Cart</button><a class="details" href="products/renapkin.html">Details →</a></div>
       </div>
 
       <div class="card">
         <div class="icon">⏳</div>
         <div class="tag">Software · Experience</div>
-        <h3>OmniWait™</h3>
+        <h3><a href="products/omniwait.html" style="text-decoration:none">OmniWait™</a></h3>
         <p>Adds a premium loading bar to things that have already loaded. Because instant feels cheap. Enterprise tier includes a spinning circle.</p>
         <div class="price">$12 / seat / month</div>
-        <button class="buy">Add to Cart</button>
+        <div style="display:flex;gap:16px;align-items:center"><button class="buy">Add to Cart</button><a class="details" href="products/omniwait.html">Details →</a></div>
       </div>
 
       <div class="card">
         <div class="icon">🫁</div>
         <div class="tag">Atmospherics</div>
-        <h3>SynthAir Pro</h3>
+        <h3><a href="products/synthair.html" style="text-decoration:none">SynthAir Pro</a></h3>
         <p>Ambient air, synthesized from regular air. Now with 4% less oxygen, for a breathing experience that is uniquely yours, under license.</p>
         <div class="price">$4.99 / inhale</div>
-        <button class="buy">Add to Cart</button>
+        <div style="display:flex;gap:16px;align-items:center"><button class="buy">Add to Cart</button><a class="details" href="products/synthair.html">Details →</a></div>
       </div>
 
       <div class="card">
         <div class="icon">🔔</div>
         <div class="tag">Software · Engagement</div>
-        <h3>Omni Notify™</h3>
+        <h3><a href="products/omninotify.html" style="text-decoration:none">Omni Notify™</a></h3>
         <p>Notifies you that you have been notified. Optional add-on notifies you of the notification about the notification.</p>
         <div class="price">Free (you are the product)</div>
-        <button class="buy">Add to Cart</button>
+        <div style="display:flex;gap:16px;align-items:center"><button class="buy">Add to Cart</button><a class="details" href="products/omninotify.html">Details →</a></div>
       </div>
 
       <div class="card">
         <div class="icon">🗿</div>
         <div class="tag">Eyewear · Accessories</div>
-        <h3>SpareHead™</h3>
+        <h3><a href="products/sparehead.html" style="text-decoration:none">SpareHead™</a></h3>
         <p>You never lose your glasses while they&rsquo;re on your head. So we made you another one. SpareHead™ is a life-size replica of your own head, built from a 3D scan, for resting your glasses on wherever you go. Weighs 5 kg, like the original, for authenticity.</p>
         <div class="price">$1,299 + $19/mo Aging Updates™</div>
-        <button class="buy">Add to Cart</button>
+        <div style="display:flex;gap:16px;align-items:center"><button class="buy">Add to Cart</button><a class="details" href="products/sparehead.html">Details →</a></div>
       </div>
     </div>
   </div>
