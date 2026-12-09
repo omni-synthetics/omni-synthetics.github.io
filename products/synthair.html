@@ -38,8 +38,7 @@
       <div class="price">$4.99</div>
       <div class="price-note">per inhale · exhales free for a limited time</div>
       <div class="opt"><div class="name">Blend: <span>Original</span></div><div class="pills"><button class="on">Original</button><button class="">Mountain (Simulated)</button><button class="" data-note="Includes a faint note of someone else&#x27;s lunch.">Open-Plan Office</button></div><div class="onote"></div></div><div class="opt"><div class="name">Plan: <span>Pay-per-Breath</span></div><div class="pills"><button class="on">Pay-per-Breath</button><button class="" data-note="*Unlimited plan is capped at 14 breaths per minute. Additional breaths billed at standard rates.">Unlimited*</button></div><div class="onote"></div></div>
-      <div class="qty">QUANTITY: 1 (minimum 1, maximum ∞)</div>
-      <button class="add" data-lines="[&quot;Added to cart.&quot;, &quot;Please exhale to confirm.&quot;, &quot;Inhale detected. $4.99 charged.&quot;, &quot;Breathing is now a subscription.&quot;]">Add to Cart</button>
+      <div class="qty">QUANTITY: 1 (minimum 1, maximum ∞)</div><button class="add" data-lines="[&quot;Added to cart.&quot;, &quot;Please exhale to confirm.&quot;, &quot;Inhale detected. $4.99 charged.&quot;, &quot;Breathing is now a subscription.&quot;]">Add to Cart</button>
       <div class="ship">Delivered by air.<br>The air is the product.</div>
     </div>
   </div>
@@ -100,7 +99,7 @@
 <section>
   <div class="wrap">
     <div class="eyebrow">More From Omni</div>
-    <div class="more"><a href="milc.html"><span class="e">🍼</span><span class="n">milc</span></a><a href="pantrysock.html"><span class="e">🧦</span><span class="n">PantrySock™</span></a><a href="renapkin.html"><span class="e">🧻</span><span class="n">ReNapkin™</span></a><a href="omniwait.html"><span class="e">⏳</span><span class="n">OmniWait™</span></a><a href="omninotify.html"><span class="e">🔔</span><span class="n">Omni Notify™</span></a><a href="sparehead.html"><span class="e">🗿</span><span class="n">SpareHead™</span></a></div>
+    <div class="more"><a href="milc.html"><span class="e">🍼</span><span class="n">milc</span></a><a href="pantrysock.html"><span class="e">🧦</span><span class="n">PantrySock™</span></a><a href="renapkin.html"><span class="e">🧻</span><span class="n">ReNapkin™</span></a><a href="omniwait.html"><span class="e">⏳</span><span class="n">OmniWait™</span></a><a href="omninotify.html"><span class="e">🔔</span><span class="n">Omni Notify™</span></a><a href="sparehead.html"><span class="e">🗿</span><span class="n">SpareHead™</span></a><a href="retcon.html"><span class="e">🫥</span><span class="n">Retcon™</span></a></div>
     <div class="legal">SynthAir Pro is air. Reduced oxygen may cause drowsiness, compliance, and brand loyalty. Omni Synthetics is a satirical, fictional company. Please keep breathing regular air, for free.</div>
   </div>
 </section>
@@ -114,6 +113,7 @@
 </footer>
 
 <script src="product.js"></script>
+
 <script>
     const $ = id => document.getElementById(id); let n = 0;
     $("d-in").onclick = () => { n++; $("d-n").textContent = n; $("d-cost").textContent = "$" + (n * 4.99).toFixed(2);

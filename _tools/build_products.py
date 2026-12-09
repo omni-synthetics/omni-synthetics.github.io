@@ -419,6 +419,96 @@ P.append(dict(
 ))
 
 
+P.append(dict(
+  slug="retcon", name="Retcon™", emoji="🫥", tag="Personal Security · Invite Only",
+  tagline="Have you heard of Jericho Smock? Exactly.",
+  rating="5.0", reviews_n="all critics retconned",
+  price="By invitation", price_note="pricing disclosed to approved buyers · unapproved applicants are not charged, or remembered",
+  captions=["Device", "Targeting", "In use", "After use"],
+  invite=True,
+  options=[
+    ("Erasure scope", ["Target", "Target + accomplishments", "Target + everyone who remembers them"], {
+      "Target": "Accomplishments are always included. See the FAQ: \"Why does my back hurt?\"",
+      "Target + accomplishments": "This is the same as \"Target.\" We wanted you to feel like you had a choice.",
+      "Target + everyone who remembers them": "Not necessary. Nobody remembers them."}),
+  ],
+  cart=[],
+  ship="Delivered in person, by someone you have never seen before<br>and will not remember seeing.",
+  overview=[
+    "Jericho Smock was the wealthiest and most famous man alive. He founded more than 400,000 companies. For one fiscal year he was the only entry on the Fortune 500, holding all five hundred places. He was the first baby born in space and the first person to cure aging. You have never heard of him.",
+    "That is because Retcon™ works. Retcon™ is a handheld device that does not harm its target in any way. It simply ensures they never existed. There is no body, no witness, no record, and no victim. The law prohibits a great many things, but it has not yet found a way to prohibit someone who never was.",
+    "Retcon™ is available by invitation only. To request one, tell us your reasons. If we are not satisfied with them, we cannot promise we won't use it on you.",
+  ],
+  features=[
+    ("Non-Lethal", "Retcon™ has never killed anyone. Everyone it has been used on is, technically, unborn."),
+    ("Legally Unaddressed", "There is no statute against causing someone to have never existed, and no one to bring the case. Omni Legal describes this as \"a gap we intend to keep open.\""),
+    ("Automatic Record Revision", "Birth certificates, photos, tax filings, and group chats are revised for you. You will not have to delete anything."),
+    ("Retroactive Accomplishment Removal", "Whatever your target achieved is undone too. This is mostly a feature."),
+  ],
+  demo=dict(title="Case Study: Jericho Smock", html="""
+    <div class="demo-box">
+      <div style="font-family:var(--sans);font-size:32px;font-weight:800;letter-spacing:-.02em;min-height:44px" id="d-name">Jericho Smock</div>
+      <div class="note" style="margin:4px 0 16px" id="d-sub">Founder · Philanthropist · Immortal</div>
+      <div class="row"><span>Companies founded</span><span class="val" id="d-co">400,000</span></div>
+      <div class="row"><span>Fortune 500 places held</span><span class="val" id="d-f5">500 of 500</span></div>
+      <div class="row"><span>Babies born in space</span><span class="val" id="d-sp">1</span></div>
+      <div class="row"><span>Cure for aging</span><span class="val" id="d-ag">Yes</span></div>
+      <div class="row"><span>People who remember him</span><span class="val" id="d-mem">8,100,000,000</span></div>
+      <p style="margin-top:20px"><button id="d-go">Retcon Jericho Smock</button></p>
+      <p class="note" id="d-note">Simulation. No one is retconned by pressing this button, as far as you will ever know.</p>
+    </div>""", js="""
+    const $ = id => document.getElementById(id), fmt = n => Math.round(n).toLocaleString("en-US");
+    $("d-go").onclick = () => { const b = $("d-go"); b.disabled = true; b.textContent = "Retconning…";
+      const name = "Jericho Smock", t0 = performance.now(), D = 3000;
+      (function step(now) { const k = Math.min(1, (now - t0) / D), r = 1 - k;
+        $("d-name").textContent = name.slice(0, Math.ceil(name.length * r));
+        $("d-co").textContent = fmt(400000 * r); $("d-f5").textContent = fmt(500 * r) + " of 500";
+        $("d-mem").textContent = fmt(8.1e9 * r); if (k > .5) { $("d-sp").textContent = "0"; $("d-ag").textContent = "No"; }
+        if (k < 1) return requestAnimationFrame(step);
+        $("d-name").textContent = "—"; $("d-sub").textContent = "No record found";
+        b.textContent = "Retcon who?";
+        $("d-note").textContent = "You may notice a slight ache in your lower back. Aging has resumed. We apologize for any inconvenience.";
+      })(t0); };"""),
+  specs=[("Effect", "Retroactive non-existence"), ("Lethality", "0%"), ("Range", "Unlimited. Retcon™ acts on causality, not distance."),
+         ("Targeting", "Full name and one photograph"), ("Recharge", "24 hours"), ("Undo", "Not available. There would be nothing to undo it to."),
+         ("Side effects", "Déjà vu, missing accomplishments, a faint satisfaction about nothing"), ("Warranty", "Void if used on Omni Synthetics leadership")],
+  inbox=["Retcon™ device", "Targeting lanyard", "Quick-start card (self-erasing)", "List of previous owners (blank)"],
+  reviews=[
+    (5, "Can't remember who I used it on", "But I have never felt lighter. Five stars.", "Approved buyer"),
+    (5, "I think I had a brother", "Everyone says I'm an only child. There's a second bedroom in my parents' house that nobody can explain. Great device.", "Approved buyer"),
+    (0, "[Review removed]", "This review was written by an applicant whose reasons were not satisfying.", "—"),
+  ],
+  faq=[
+    ("Have you heard of Jericho Smock?", "No. Nobody has. That is the product working."),
+    ("Then how does Omni know about him?", "Records kept in Omni-owned matter are exempt from revision, and Omni owns all matter (see OL-0008). We remember everything. You remember what we choose."),
+    ("Is Retcon™ legal?", "No law prohibits it, because no law has ever been needed. There is no body, no victim and no complainant, and no one remembers what the complaint would have been about."),
+    ("Why does my back hurt?", "Jericho Smock was the first person to cure aging. Since he never existed, he never did. Aging has resumed for everyone."),
+    ("What if my reasons don't satisfy you?", "We cannot promise we won't use it on you. We also cannot promise we will. We can promise you won't find out."),
+    ("Can Retcon™ be used on Dr. Quint?", "Dr. Quint is the origin (see OL-0007). Every rotation, and every retcon, leaves the origin fixed."),
+  ],
+  paper=None,
+  legal="Retcon™ is sold by invitation only. Nothing you type on this page is sent anywhere: your reasons are reviewed locally, by your own browser, which was also not satisfied. Omni Synthetics is a satirical, fictional company. Jericho Smock is fictional, which is consistent with the product working.",
+))
+
+INVITE_JS = """<script>
+  (function () {
+    const btn = document.getElementById("inv-send"), box = document.getElementById("inv-reasons"), out = document.getElementById("inv-result");
+    // Nothing typed here leaves the browser. It is never sent, stored, or shown back.
+    btn.onclick = () => {
+      if (!box.value.trim()) { out.textContent = "Reasons are required. Silence is also a reason, and it is not a good one."; return; }
+      btn.disabled = true; box.disabled = true; btn.textContent = "Reviewing your reasons…"; out.textContent = "";
+      const steps = [
+        [1800, "Reviewing your reasons…", ""],
+        [3600, "Review complete.", "We were not satisfied."],
+        [5600, "Review complete.", "We were not satisfied. We cannot promise we won't use it on you."],
+        [7600, "Please remain where you are.", "We were not satisfied. We cannot promise we won't use it on you. Please do not leave your current location."],
+      ];
+      steps.forEach(([t, b, o]) => setTimeout(() => { btn.textContent = b; out.textContent = o; }, t));
+      setTimeout(() => { box.value = ""; document.querySelector(".buy h1").classList.add("fading"); }, 8600);
+    };
+  })();
+</script>"""
+
 def stars(n):
     return "★" * n + "☆" * (5 - n)
 
@@ -440,6 +530,15 @@ def page(p):
              if p["paper"] else "")
     more = "".join(f'<a href="{q["slug"]}.html"><span class="e">{q["emoji"]}</span><span class="n">{e(q["name"])}</span></a>' for q in P if q["slug"] != p["slug"])
     d = p["demo"]
+    if p.get("invite"):
+        purchase = (
+            '<div class="opt"><div class="name">Your reasons</div>'
+            '<textarea id="inv-reasons" rows="5" placeholder="Explain why you should be trusted with a Retcon™. Be thorough. Be convincing."></textarea></div>'
+            '<button class="add invite-btn" id="inv-send">Request an Invitation</button>'
+            '<div class="inv-result" id="inv-result"></div>')
+    else:
+        purchase = ('<div class="qty">QUANTITY: 1 (minimum 1, maximum ∞)</div>'
+                    f'<button class="add" data-lines="{e(json.dumps(p["cart"]))}">Add to Cart</button>')
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -480,8 +579,7 @@ def page(p):
       <div class="price">{e(p["price"])}</div>
       <div class="price-note">{e(p["price_note"])}</div>
       {opts}
-      <div class="qty">QUANTITY: 1 (minimum 1, maximum ∞)</div>
-      <button class="add" data-lines="{e(json.dumps(p["cart"]))}">Add to Cart</button>
+      {purchase}
       <div class="ship">{p["ship"]}</div>
     </div>
   </div>
@@ -548,6 +646,7 @@ def page(p):
 </footer>
 
 <script src="product.js"></script>
+{INVITE_JS if p.get("invite") else ""}
 <script>{d["js"]}
 </script>
 </body>
