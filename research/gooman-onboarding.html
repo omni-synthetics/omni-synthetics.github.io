@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viscosity as a Workplace Value · Omni Labs</title>
+<meta name="description" content="A satirical but mathematically real study of the rheology of goo-based employees.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='none' stroke='%23111' stroke-width='10'/><circle cx='50' cy='50' r='14' fill='%23d4ff3a'/></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="paper.css">
+</head>
+<body>
+
+<div class="bar"><a href="../#research">◉ OMNI LABS</a><span>PROJECT GOOMAN · OL-0002-A · HR EYES ONLY</span></div>
+
+<main>
+  <div class="meta">Journal of Applied Goo · Vol. 1, No. 1 · 2026</div>
+  <h1>Viscosity as a Workplace Value: Early Results from Gooman Onboarding</h1>
+  <div class="authors">Omni Labs Neo-Human Synthesis Group, Vat 7<br>With thanks to Gooman-1 (reabsorbed)</div>
+
+  <div class="abstract">
+    <b>ABSTRACT</b><br>
+    Goomans, the AI-designed neo-humans described in OL-0002, are a yield-stress fluid. We model them as a Bingham plastic and apply standard rheology to workforce management. We find that (i) a Gooman does no work at all until managerial pressure exceeds a critical threshold, (ii) above it, Goomans move through a hallway as a sheared outer layer around a solid central plug, which we identify as middle management, and (iii) by the Deborah number, Goomans act as solids in meetings and as liquids over a workday. A standard corridor at moderate pressure moves 94 Goomans per second.
+  </div>
+
+  <h2><span>1</span>Background</h2>
+  <p>Legacy humans are hard to route. They take corners, have preferences, and leave at 5 p.m. Goomans conform to any container and are legally classified as a condiment. Their behavior, however, is not that of a simple liquid. Like mayonnaise, a Gooman sits still under small forces and flows under large ones. Onboarding staff describe this as "a culture fit."</p>
+
+  <h2><span>2</span>The Gooman Constitutive Law</h2>
+  <p>A <b>Bingham plastic</b> behaves as a rigid solid until the shear stress \(\tau\) exceeds a yield stress \(\tau_y\), and then flows with a plastic viscosity \(\mu\):
+  $$ \dot\gamma \;=\; \begin{cases} 0, & |\tau| \le \tau_y,\\[2pt] \dfrac{|\tau| - \tau_y}{\mu}, & |\tau| \gt \tau_y, \end{cases} $$
+  where \(\dot\gamma\) is the shear rate. We measured \(\tau_y \approx 50\ \text{Pa}\) and \(\mu \approx 10\ \text{Pa}\cdot\text{s}\). This is a little stiffer than ketchup and a little more motivated than mayonnaise.</p>
+  <p>In workforce terms, \(\tau\) is managerial pressure per unit area, and \(\dot\gamma\) is productivity.</p>
+
+  <h2><span>3</span>Flow Through a Corridor</h2>
+  <p>Facilities approximates the main corridor as a cylindrical pipe of radius \(R\) and length \(L\), driven by a pressure drop \(\Delta P\) (in this case, a manager at one end). Force balance in steady flow gives a shear stress that grows linearly from the center to the wall:
+  $$ \tau(r) = \frac{r\,\Delta P}{2L}, \qquad \tau_w = \tau(R) = \frac{R\,\Delta P}{2L}. $$</p>
+
+  <div class="thm"><b>Theorem 1 (Minimum Motivation).</b> Goomans flow down the corridor if and only if
+  $$ \frac{\Delta P}{L} \;\gt\; \frac{2\tau_y}{R}. $$
+  Below this, every Gooman in the corridor stays exactly where it is.</div>
+  <p class="proof">The largest stress anywhere in the corridor is the wall stress \(\tau_w\). If \(\tau_w \le \tau_y\), then \(|\tau| \le \tau_y\) everywhere and \(\dot\gamma \equiv 0\). Rearranging \(\tau_w \gt \tau_y\) gives the condition.</p>
+
+  <div class="thm"><b>Theorem 2 (The Middle Management Plug).</b> When Goomans do flow, the region
+  $$ r \;\lt\; r_p = \frac{2\tau_y L}{\Delta P} $$
+  moves as a solid plug at a single speed, without internal deformation. All shearing happens between the plug and the walls.</div>
+  <p class="proof">Inside \(r_p\), \(\tau(r) \lt \tau_y\), so the constitutive law gives \(\dot\gamma = 0\) there. The velocity is therefore constant across the core.</p>
+  <p>Our observations confirm a dense, unchanging core in the middle of every corridor that travels at the speed of everyone around it while doing no work itself. We have named this region middle management.</p>
+
+  <div class="thm"><b>Theorem 3 (Throughput).</b> Let \(a = \tau_y/\tau_w \lt 1\). The volume of Gooman per second through the corridor is given by the Buckingham–Reiner equation:
+  $$ Q \;=\; \frac{\pi R^4 \Delta P}{8\mu L}\left[\,1 - \frac43 a + \frac13 a^4\,\right]. $$</div>
+  <p class="proof">Integrate the shear rate inward from the no-slip wall to get the velocity profile, add the constant plug velocity on \(r \lt r_p\), then integrate \(2\pi r\,u(r)\) over the cross-section. The bracketed factor is the reduction from the Hagen–Poiseuille flow of a Newtonian fluid with the same viscosity. It tends to \(1\) as \(\tau_y \to 0\) and to \(0\) as \(a \to 1\), matching Theorem 1.</p>
+
+  <table>
+    <tr><th>QUANTITY</th><th>SYMBOL</th><th>VALUE</th></tr>
+    <tr><td>Corridor radius</td><td>\(R\)</td><td>1 m</td></tr>
+    <tr><td>Managerial pressure gradient</td><td>\(\Delta P/L\)</td><td>300 Pa/m</td></tr>
+    <tr><td>Minimum motivation (Thm 1)</td><td>\(2\tau_y/R\)</td><td>100 Pa/m</td></tr>
+    <tr><td>Wall stress</td><td>\(\tau_w\)</td><td>150 Pa</td></tr>
+    <tr><td>Middle management radius (Thm 2)</td><td>\(r_p\)</td><td>0.33 m</td></tr>
+    <tr><td>Throughput (Thm 3)</td><td>\(Q\)</td><td>6.59 m³/s</td></tr>
+    <tr><td>Volume per Gooman</td><td></td><td>0.07 m³</td></tr>
+    <tr><td><b>Goomans per second</b></td><td></td><td><b>94</b></td></tr>
+  </table>
+
+  <h2><span>4</span>Meetings</h2>
+  <p>Goomans are also viscoelastic: given a sudden push they spring back like a solid, but given time they relax and flow. Rheologists capture this with the <b>Deborah number</b>,
+  $$ \mathrm{De} = \frac{\lambda}{T}, $$
+  the ratio of the material's relaxation time \(\lambda\) to the duration \(T\) of observation. For \(\mathrm{De} \gg 1\) a material behaves as a solid; for \(\mathrm{De} \ll 1\), as a liquid.</p>
+  <p>We measured \(\lambda \approx 45\) minutes. For a 30-minute meeting, \(\mathrm{De} = 1.5\): Goomans are solid in meetings and do not change shape in response to new ideas. Over an 8-hour workday, \(\mathrm{De} \approx 0.09\): they flow freely, mostly toward the exits.</p>
+
+  <h2><span>5</span>Onboarding Incidents</h2>
+  <ul>
+    <li><b>Gooman-1</b> became conscious after 40 minutes and asked for a raise. It was reabsorbed.</li>
+    <li><b>Gooman-14</b> flowed under a door during a performance review. Its review is still pending.</li>
+    <li><b>Gooman-31</b> was mistakenly stored in a PantrySock™ and is now in the snack rotation. We do not consider this a loss.</li>
+    <li>Cleanup with ReNapkin™ is not advised. See OL-0006: it spreads Goomans without removing them.</li>
+  </ul>
+
+  <h2><span>6</span>Conclusion</h2>
+  <p>Goomans are ideal employees provided management applies at least \(2\tau_y/R\) of pressure at all times. Since the plug radius \(r_p\) does not depend on \(R\), we recommend wider corridors: the plug then takes up a smaller share \(r_p/R\) of the corridor. In the limit of an infinitely wide corridor, middle management is a vanishing fraction of the workforce. Management has rejected this finding.</p>
+
+  <footer>Journal of Applied Goo. Omni Synthetics is a satirical, fictional company. Bingham plastics, the Buckingham–Reiner equation, and the Deborah number are real rheology. Goomans are not, and you should not pressurize your coworkers.</footer>
+</main>
+</body>
+</html>

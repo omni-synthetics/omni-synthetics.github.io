@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On the Absorbency of Silicone: A Null Result · Omni Labs</title>
+<meta name="description" content="A satirical but mathematically real paper on why silicone napkins cannot absorb anything.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='none' stroke='%23111' stroke-width='10'/><circle cx='50' cy='50' r='14' fill='%23d4ff3a'/></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="paper.css">
+</head>
+<body>
+
+<div class="bar"><a href="../#research">◉ OMNI LABS</a><span>RENAPKIN™ LABS · OL-0006 · NULL RESULT</span></div>
+
+<main>
+  <div class="meta">ReNapkin™ Labs · Technical Report OL-0006 · 2025</div>
+  <h1>On the Absorbency of Silicone: A Null Result</h1>
+  <div class="authors">ReNapkin™ Surface Science Group<br>Senior Napkin Smear Engineer, presiding</div>
+
+  <div class="abstract">
+    <b>ABSTRACT</b><br>
+    Customers report that ReNapkin™ silicone napkins "do not absorb anything" and "make it worse." We confirm the first claim from first principles: by the Washburn equation, water cannot wick into silicone, because silicone repels water. We then reframe the second claim. Wiping without absorption conserves the mess, and we show that repeated wiping spreads it according to the heat equation. The mess is never removed, but its visible area first grows to a maximum of \(M/(e\,c)\) and then shrinks to zero in finite time. The mess becomes invisible while remaining entirely present. We consider this a cleaning product.
+  </div>
+
+  <h2><span>1</span>Why Paper Napkins Work</h2>
+  <p>A paper or cotton napkin is a tangle of tiny channels. Liquid is pulled into them by capillary action. For a channel of radius \(r\), a liquid with surface tension \(\gamma\), viscosity \(\mu\), and contact angle \(\theta\) with the channel wall, the distance \(L\) the liquid wicks in time \(t\) is given by the <b>Washburn equation</b>:
+  $$ L(t)^2 \;=\; \frac{\gamma\, r \cos\theta}{2\mu}\; t. $$
+  For water (\(\gamma = 0.072\ \text{N/m}\), \(\mu = 10^{-3}\ \text{Pa}\cdot\text{s}\)) in cotton fibers (\(r \approx 10\ \mu\text{m}\), \(\theta \approx 0\)), water wicks about \(1.9\ \text{cm}\) in the first second.</p>
+
+  <h2><span>2</span>Why ReNapkin™ Does Not</h2>
+  <div class="thm"><b>Theorem 1 (Null Result).</b> If the contact angle satisfies \(\theta \gt 90^\circ\), then no liquid wicks into the material, for any channel size and any amount of time.</div>
+  <p class="proof">For \(\theta \gt 90^\circ\), \(\cos\theta \lt 0\), so the right-hand side of the Washburn equation is negative for every \(t \gt 0\). But \(L(t)^2 \ge 0\). The only consistent outcome is that the liquid does not enter: the capillary pressure \(2\gamma\cos\theta/r\) pushes liquid <em>out</em> of the channel rather than in.</p>
+  <p>Silicone (PDMS) has a water contact angle of about \(110^\circ\). Then \(\cos\theta \approx -0.34\), and the Washburn equation gives \(L^2/t \approx -1.2\times10^{-4}\ \text{m}^2/\text{s}\). ReNapkin™ absorbs a negative amount of liquid. Our engineers have not been able to improve on zero.</p>
+
+  <h2><span>3</span>Conservation of Mess</h2>
+  <p>Since nothing is absorbed, every wipe only moves mess from one part of the table to another. Let \(u(\mathbf{x}, t) \ge 0\) be the thickness of the mess at position \(\mathbf{x}\) on the table after wiping time \(t\). Repeated small, random wiping strokes move material from thick regions to thin ones, which is modeled by the heat equation with a "smear coefficient" \(D\):
+  $$ \frac{\partial u}{\partial t} \;=\; D\,\nabla^2 u. $$</p>
+  <div class="thm"><b>Theorem 2 (Conservation of Mess).</b> The total mess \(M = \int u\,d\mathbf{x}\) is constant in time.</div>
+  <p class="proof">\(\frac{dM}{dt} = \int D\,\nabla^2 u\,d\mathbf{x} = D\oint \nabla u\cdot\mathbf{n}\,ds\) by the divergence theorem. On an unbounded table, or one with a raised edge that nothing leaks across, this boundary term is zero.</p>
+
+  <h2><span>4</span>The Invisibility Theorem</h2>
+  <p>A spill of total amount \(M\) starting at a single point spreads as the heat kernel:
+  $$ u(\mathbf{x}, t) \;=\; \frac{M}{4\pi D t}\, \exp\!\Big(-\frac{|\mathbf{x}|^2}{4Dt}\Big). $$
+  Suppose a mess is visible only where it is thicker than some threshold \(c\).</p>
+  <div class="thm"><b>Theorem 3 (Invisibility).</b> The visible area of the mess is
+  $$ A(t) \;=\; 4\pi D t\, \ln\!\frac{M}{4\pi D t\, c} $$
+  while \(t \lt t_\star = M/(4\pi D c)\), and \(A(t) = 0\) afterward. It reaches a maximum of
+  $$ A_{\max} = \frac{M}{e\,c} \quad\text{at}\quad t = \frac{t_\star}{e}. $$</div>
+  <p class="proof">The condition \(u \gt c\) is \(|\mathbf{x}|^2 \lt 4Dt\ln\big(M/(4\pi Dtc)\big)\), a disk whose area is \(A(t)\) as stated. This is positive only while the logarithm is positive, that is, \(t \lt t_\star\). Setting \(A'(t) = 4\pi D\big[\ln\big(M/(4\pi Dtc)\big) - 1\big] = 0\) gives \(\ln(\cdot) = 1\), so \(t = t_\star/e\) and \(A_{\max} = 4\pi D\,(t_\star/e) = M/(ec)\).</p>
+
+  <p>The customer experience therefore has three phases:</p>
+  <ol>
+    <li><b>Spreading</b> (\(0 \lt t \lt t_\star/e\)). The visible mess grows. Customers report that ReNapkin™ "makes it worse." This is accurate.</li>
+    <li><b>Thinning</b> (\(t_\star/e \lt t \lt t_\star\)). The visible area shrinks as the mess is spread too thin to see.</li>
+    <li><b>Invisibility</b> (\(t \gt t_\star\)). The mess is gone from sight. By Theorem 2, all \(M\) of it is still there.</li>
+  </ol>
+  <p>Note that \(A_{\max}\) does not depend on \(D\). However vigorously you wipe, the worst the mess will look is \(1/e \approx 37\%\) of the area it would cover if spread exactly to the visibility threshold. Vigorous wiping only gets you there faster.</p>
+
+  <h2><span>5</span>Conclusion</h2>
+  <p>ReNapkin™ cannot absorb anything, for reasons rooted in fundamental physics. It does, however, make every mess invisible in finite time, without removing any of it. Marketing has updated the packaging from "Absorbent" to "Infinitely Reusable," which is true, as nothing ever gets into it.</p>
+
+  <footer>ReNapkin™ Labs. Omni Synthetics is a satirical, fictional company. The Washburn equation, contact angles, and the heat equation are real physics. Please use a real napkin.</footer>
+</main>
+</body>
+</html>

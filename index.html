@@ -96,6 +96,9 @@
   .paper { display: grid; grid-template-columns: 90px 1fr 140px; gap: 24px; padding: 16px 0; border-bottom: 1px solid #2c2e34; font-size: 15px; align-items: baseline; }
   .paper .yr, .paper .venue { font-family: var(--mono); font-size: 12px; color: #8d9098; }
   .paper .venue { text-align: right; }
+  a.paper { text-decoration: none; color: inherit; }
+  a.paper:hover { background: #17181c; }
+  .paper .read { color: var(--acid); font-family: var(--mono); font-size: 11px; margin-left: 6px; }
 
   /* founder */
   .founder { display: grid; grid-template-columns: 280px 1fr; gap: 56px; align-items: start; }
@@ -255,6 +258,7 @@
       <article class="study">
         <div class="code">PROJECT ZERO BALANCE · OL-0001</div>
         <h3>The Billionaire Accord on the Elimination of Money</h3>
+        <a href="research/money.html" class="mono" style="color:var(--acid);font-size:12px">READ THE POSITION PAPER →</a>
         <h5>Abstract</h5>
         <p>Omni Synthetics and eleven partner billionaires have convened to answer a question only they are qualified to ask: now that we have all the money, does anyone else need it? Using OmniMind™, our proprietary large language model, the Accord is developing a framework to abolish money entirely, once the remaining money has been collected.</p>
         <h5>Key Findings</h5>
@@ -271,6 +275,7 @@
       <article class="study">
         <div class="code">PROJECT GOOMAN · OL-0002</div>
         <h3>Goomans: An AI-Designed Neo-Human Made Entirely of Goo</h3>
+        <a href="research/gooman-onboarding.html" class="mono" style="color:var(--acid);font-size:12px">READ THE ONBOARDING STUDY →</a>
         <h5>Abstract</h5>
         <p>The human body is a legacy system: bones, joints, opinions. Omni Labs has used generative AI to design its successor, the Gooman, a fully viscous neo-human that fits any container, including the open-plan office. Goomans are shelf-stable, stackable, and legally classified as a condiment.</p>
         <h5>Key Findings</h5>
@@ -286,12 +291,12 @@
     </div>
 
     <div class="papers">
-      <div class="paper"><span class="yr">2026</span><span><a href="research/pantrysock.html">On the Maximal Snack Capacity of Wearable Hosiery</a> <span style="color:var(--acid);font-family:var(--mono);font-size:11px">READ →</span></span><span class="venue">Omni Labs TR OL-0003</span></div>
-      <div class="paper"><span class="yr">2026</span><span>"Money Is Bad and We Should Have All of It": A Position Paper</span><span class="venue">Omni Press</span></div>
-      <div class="paper"><span class="yr">2026</span><span>Viscosity as a Workplace Value: Early Results from Gooman Onboarding</span><span class="venue">J. Applied Goo</span></div>
-      <div class="paper"><span class="yr">2025</span><span>Teaching an AI That Generosity Is a Bug</span><span class="venue">NeurIPS (rejected)</span></div>
-      <div class="paper"><span class="yr">2025</span><span>On the Absorbency of Silicone: A Null Result</span><span class="venue">ReNapkin Labs</span></div>
-      <div class="paper"><span class="yr">2024</span><span>Breath as a Store of Value</span><span class="venue">milc Whitepaper</span></div>
+      <a class="paper" href="research/pantrysock.html"><span class="yr">2026</span><span>On the Maximal Snack Capacity of Wearable Hosiery <span class="read">READ →</span></span><span class="venue">Omni Labs TR OL-0003</span></a>
+      <a class="paper" href="research/money.html"><span class="yr">2026</span><span>"Money Is Bad and We Should Have All of It": A Position Paper <span class="read">READ →</span></span><span class="venue">Omni Press</span></a>
+      <a class="paper" href="research/gooman-onboarding.html"><span class="yr">2026</span><span>Viscosity as a Workplace Value: Early Results from Gooman Onboarding <span class="read">READ →</span></span><span class="venue">J. Applied Goo</span></a>
+      <a class="paper" href="research/generosity-bug.html"><span class="yr">2025</span><span>Teaching an AI That Generosity Is a Bug <span class="read">READ →</span></span><span class="venue">NeurIPS (rejected)</span></a>
+      <a class="paper" href="research/silicone-absorbency.html"><span class="yr">2025</span><span>On the Absorbency of Silicone: A Null Result <span class="read">READ →</span></span><span class="venue">ReNapkin Labs</span></a>
+      <a class="paper" href="research/breath-store-of-value.html"><span class="yr">2024</span><span>Breath as a Store of Value <span class="read">READ →</span></span><span class="venue">milc Whitepaper</span></a>
     </div>
   </div>
 </section>

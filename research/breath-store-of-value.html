@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breath as a Store of Value · milc Whitepaper</title>
+<meta name="description" content="A satirical but mathematically real whitepaper for milc, the breath-controlled, Ethereum-staking milk bottle.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='none' stroke='%23111' stroke-width='10'/><circle cx='50' cy='50' r='14' fill='%23d4ff3a'/></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="paper.css">
+</head>
+<body>
+
+<div class="bar"><a href="../#research">◉ OMNI LABS</a><span>milc WHITEPAPER v1.0 · OL-0005 · NOT FINANCIAL ADVICE · NOT DAIRY ADVICE</span></div>
+
+<main>
+  <div class="meta">milc Whitepaper · OL-0005 · 2024</div>
+  <h1>Breath as a Store of Value</h1>
+  <div class="authors">milc Protocol Foundation (a subsidiary of Omni Synthetics)<br>Lung validators: everyone</div>
+
+  <div class="abstract">
+    <b>ABSTRACT</b><br>
+    milc is an ergonomic keyboard milk bottle. The user blows into it to push milk out, and every breath is recorded and staked to the Ethereum network. We derive the milk flow from mouth pressure using Bernoulli's principle, show that the flow rate rises only with the square root of effort, and introduce Proof-of-Breath, which pays about \(1.1\times10^{-7}\) ETH per breath. We prove that breathing faster earns nothing extra, since the reward is the same however fast you breathe, and that the protocol's main risk is hyperventilation, which the protocol treats as engagement.
+  </div>
+
+  <h2><span>1</span>Motivation</h2>
+  <p>Breathing is humanity's most frequent activity and its least monetized. A typical adult takes about 16 breaths a minute, around 8.4 million a year, and is paid for none of them. Meanwhile, drinking milk requires tilting a bottle, an outdated interface. milc solves both problems at once, which is two more than were requested.</p>
+
+  <h2><span>2</span>Breath-Controlled Dispensing</h2>
+  <p>milc is a sealed bottle. Blowing through the mouthpiece raises the air pressure above the milk by \(\Delta P\), which drives milk out through a spout of cross-sectional area \(a\). Applying Bernoulli's principle between the milk surface and the spout (Torricelli's law with an applied pressure), the exit speed and flow rate are
+  $$ v = \sqrt{\frac{2\,\Delta P}{\rho}}, \qquad Q = C_d\, a\, v = C_d\, a\sqrt{\frac{2\,\Delta P}{\rho}}, $$
+  where \(\rho \approx 1030\ \text{kg/m}^3\) is the density of milk and \(C_d \approx 0.6\) is the discharge coefficient of a sharp-edged spout.</p>
+
+  <div class="thm"><b>Proposition 1 (Diminishing Dairy Returns).</b> Doubling breath pressure multiplies milk flow by only \(\sqrt2 \approx 1.41\). To double the flow, the user must blow four times as hard.</div>
+  <p class="proof">\(Q \propto \sqrt{\Delta P}\), so \(Q(4\Delta P) = 2\,Q(\Delta P)\) and \(Q(2\Delta P) = \sqrt2\,Q(\Delta P)\).</p>
+
+  <table>
+    <tr><th>QUANTITY</th><th>SYMBOL</th><th>VALUE</th></tr>
+    <tr><td>Gentle blow (20 cmH₂O)</td><td>\(\Delta P\)</td><td>1.96 kPa</td></tr>
+    <tr><td>Exit speed</td><td>\(v\)</td><td>1.95 m/s</td></tr>
+    <tr><td>Spout diameter</td><td></td><td>4 mm</td></tr>
+    <tr><td>Flow rate, ideal</td><td>\(a v\)</td><td>24.5 mL/s</td></tr>
+    <tr><td><b>Flow rate, real</b></td><td>\(C_d\, a v\)</td><td><b>14.7 mL/s</b></td></tr>
+  </table>
+  <p>At \(14.7\ \text{mL/s}\), a 250 mL glass takes 17 seconds of continuous blowing. Users who also want to <em>drink</em> the milk should note that the mouthpiece and the spout are different openings.</p>
+
+  <h2><span>3</span>Ergonomics</h2>
+  <p>The bottle's surface is a full mechanical keyboard, so users can type while they blow. Internal testing found that keystrokes squeeze the bottle and also dispense milk. This is a feature: milc is the first keyboard that rewards productivity with dairy.</p>
+
+  <h2><span>4</span>Proof-of-Breath</h2>
+  <p>Ethereum's proof-of-stake network pays validators a yield for locking up 32 ETH. Each milc runs a <b>lung validator</b>: every exhale is timestamped, signed, and attached to a share of a staked position. At a staking yield of about 3% a year, one validator earns \(32 \times 0.03 = 0.96\) ETH a year. Proof-of-Breath divides this reward among the user's breaths.</p>
+
+  <div class="thm"><b>Proposition 2 (Reward per Breath).</b> A user breathing \(f\) times per minute earns per breath
+  $$ R_{\text{breath}} \;=\; \frac{0.96\ \text{ETH}}{f \times 525{,}600}. $$
+  At \(f = 16\), this is \(R_{\text{breath}} \approx 1.14\times10^{-7}\ \text{ETH}\).</div>
+  <p class="proof">There are \(525{,}600\) minutes in a year, so \(8{,}409{,}600\) breaths at \(f = 16\). Divide the annual reward by the number of breaths.</p>
+
+  <div class="thm"><b>Theorem 3 (Breath Neutrality).</b> The total reward does not depend on how fast the user breathes. Breathing faster earns more breaths, and each breath is worth less.</div>
+  <p class="proof">\(f \times 525{,}600 \times R_{\text{breath}} = 0.96\ \text{ETH}\), for every \(f\). The staking reward comes from the 32 ETH, not from the lungs.</p>
+  <p>Breath contributes nothing to the yield. It is, however, recorded on-chain, so every user has a permanent, public record of their breathing. Our analytics partners value this highly.</p>
+
+  <h2><span>5</span>Risk Factors</h2>
+  <ul>
+    <li><b>Hyperventilation.</b> Breathing well above about 20 breaths a minute lowers carbon dioxide in the blood and causes dizziness. The milc dashboard displays this as "HYPERVENTILATING," in the brand's highlight color, as a reward.</li>
+    <li><b>Slashing.</b> Ethereum validators can lose part of their stake for misbehavior. milc may slash a user's stake for holding their breath, which we classify as "withholding consensus."</li>
+    <li><b>Spoilage.</b> Milk spoils in about a week. ETH does not spoil, but it can lose value faster than milk.</li>
+    <li><b>Gas fees.</b> Each breath is a transaction. At current fees, it costs considerably more to record a breath on-chain than it earns. We are working with regulators to reclassify this as a premium.</li>
+  </ul>
+
+  <h2><span>6</span>Conclusion</h2>
+  <p>milc turns a basic bodily function into a financial product. As the user blows, milk flows with the square root of their effort and the staking rewards stay exactly the same. Breath is a store of value in the same sense that a sock is a pantry: technically, and at a markup.</p>
+
+  <footer>milc Protocol Foundation. Omni Synthetics is a satirical, fictional company. Bernoulli's principle, Torricelli's law and Ethereum staking are real; milc is not. Not financial advice. Not dairy advice. Please just pour your milk.</footer>
+</main>
+</body>
+</html>

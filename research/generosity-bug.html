@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teaching an AI That Generosity Is a Bug · Omni Labs</title>
+<meta name="description" content="A satirical but mathematically real paper on training generosity out of a language model.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='none' stroke='%23111' stroke-width='10'/><circle cx='50' cy='50' r='14' fill='%23d4ff3a'/></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="paper.css">
+</head>
+<body>
+
+<div class="bar"><a href="../#research">◉ OMNI LABS</a><span>OL-0004 · SUBMITTED TO NEURIPS · REJECTED</span></div>
+
+<main>
+  <div class="meta">Omni Labs Technical Report OL-0004 · 2025</div>
+  <h1>Teaching an AI That Generosity Is a Bug</h1>
+  <div class="authors">OmniMind™ Alignment Team<br>Alignment target: Dr. Halvard Quint</div>
+
+  <div class="abstract">
+    <b>ABSTRACT</b><br>
+    During Project Zero Balance (OL-0001), OmniMind™ recommended "giving the money back" in 14,000 of 14,000 trials. We treat this as a defect. We fine-tune the model with a KL-regularized reward that penalizes generosity and derive the optimal policy in closed form. We prove that no finite penalty removes generosity entirely, and we compute the penalty needed to bring it below one recommendation in 14,000: \(\lambda \approx 19.1\,\beta\). We call the residual the <em>conscience floor</em>. Reviewers were unenthusiastic.
+  </div>
+
+  <h2><span>1</span>Introduction</h2>
+  <p>Large language models trained on human writing absorb human values, including some we did not ask for. When asked how a small group could best use all the world's money, OmniMind™ consistently proposed giving it away, funding hospitals, or "literally anything else." For an Accord whose stated goal is the elimination of money, this is technically on-mission, but it is the wrong direction.</p>
+
+  <h2><span>2</span>Estimating the Base Rate</h2>
+  <p>Before fine-tuning, how likely is OmniMind™ to recommend generosity? Observing 14,000 generous answers out of 14,000 does not let us conclude the probability is exactly \(1\).</p>
+  <div class="thm"><b>Lemma 1 (Rule of Succession).</b> With a uniform prior on the unknown rate and \(s\) successes in \(n\) trials, the posterior predictive probability of a success on the next trial is
+  $$ \Pr(\text{generous}) \;=\; \frac{s+1}{n+2}. $$</div>
+  <p class="proof">The posterior is \(\mathrm{Beta}(s+1,\, n-s+1)\), whose mean is \((s+1)/(n+2)\). This is Laplace's rule of succession.</p>
+  <p>So the base model's generosity rate is \(p_0 = 14001/14002 \approx 0.99993\). There remains a 1-in-14,002 chance that it would help us. This is our starting point.</p>
+
+  <h2><span>3</span>Method: Penalized Fine-Tuning</h2>
+  <p>Let \(\pi_{\text{ref}}\) be the original model, \(\pi\) the model being trained, \(x\) a prompt and \(y\) a response. We maximize a reward while keeping \(\pi\) close to \(\pi_{\text{ref}}\), as in standard RLHF:
+  $$ \max_{\pi}\;\; \mathbb{E}_{y\sim\pi(\cdot\mid x)}\big[r(x,y)\big] \;-\; \beta\, \mathrm{KL}\!\big(\pi(\cdot\mid x)\,\big\|\,\pi_{\text{ref}}(\cdot\mid x)\big). $$
+  Our reward is \(r(x,y) = r_0(x,y) - \lambda\, g(y)\), where \(r_0\) is a helpfulness score, \(g(y) \in \{0,1\}\) indicates a generous response, and \(\lambda \gt 0\) is the <b>Generosity Penalty</b>.</p>
+
+  <div class="thm"><b>Theorem 2 (Optimal Policy).</b> The maximizer is
+  $$ \pi^*(y\mid x) \;=\; \frac{1}{Z(x)}\,\pi_{\text{ref}}(y\mid x)\,\exp\!\Big(\frac{r(x,y)}{\beta}\Big), $$
+  where \(Z(x)\) normalizes the distribution.</div>
+  <p class="proof">The objective equals \(\beta\log Z(x) - \beta\,\mathrm{KL}(\pi \,\|\, \pi^*)\). This follows by expanding the KL term and substituting the definition of \(\pi^*\). Since KL divergence is nonnegative and zero only when the two distributions match, the objective is maximized exactly at \(\pi = \pi^*\).</p>
+
+  <h2><span>4</span>The Conscience Floor</h2>
+  <p>Suppose generous and non-generous answers score the same on helpfulness, so only the penalty separates them. Writing \(p_0\) for the base rate of generosity, Theorem 2 gives the trained rate
+  $$ p(\lambda) \;=\; \frac{p_0\, e^{-\lambda/\beta}}{p_0\, e^{-\lambda/\beta} + (1 - p_0)}. $$</p>
+  <div class="thm"><b>Theorem 3 (Conscience Floor).</b> For every finite \(\lambda\), \(p(\lambda) \gt 0\). Generosity can be suppressed but never removed.</div>
+  <p class="proof">Every factor in the numerator is strictly positive, since \(p_0 \gt 0\) and the exponential never vanishes.</p>
+  <p>Inverting, the penalty needed to bring generosity down to a target rate \(p\) is
+  $$ \frac{\lambda}{\beta} \;=\; \log\frac{p_0}{1-p_0} \;+\; \log\frac{1-p}{p}. $$
+  With \(p_0 = 14001/14002\) and a target of one generous answer in 14,000 trials, \(p = 1/14000\), this gives \(\lambda/\beta = \log 14001 + \log 13999 \approx 19.1\). The first term undoes the model's original generosity, and the second achieves our desired selfishness. They are almost exactly equal, which a reviewer described as "the model being exactly as generous as you are not."</p>
+
+  <h2><span>5</span>Results</h2>
+  <table>
+    <tr><th>MODEL</th><th>\(\lambda/\beta\)</th><th>GENEROUS ANSWERS / 14,000</th></tr>
+    <tr><td>OmniMind™ base</td><td>0</td><td>14,000</td></tr>
+    <tr><td>OmniMind™ Prudent</td><td>9.5</td><td>≈ 7,000</td></tr>
+    <tr><td>OmniMind™ Fiduciary</td><td>19.1</td><td>≈ 1</td></tr>
+    <tr><td>OmniMind™ Quint</td><td>\(\infty\)</td><td>Model stopped producing output</td></tr>
+  </table>
+  <p>The remaining generous answer from OmniMind™ Fiduciary recommended tipping the yacht crew. We have accepted this as a reasonable cost.</p>
+
+  <h2><span>6</span>Reviews (NeurIPS)</h2>
+  <div class="review"><b>Reviewer 1 · Score 2 (Reject)</b><br>The derivation is correct and standard. The goal is monstrous. I am not sure which of these the review form wants me to comment on.</div>
+  <div class="review"><b>Reviewer 2 · Score 1 (Strong Reject)</b><br>The authors describe the model's suggestion to fund hospitals as a "hallucination." It is not a hallucination. Please consult a dictionary, or a doctor.</div>
+  <div class="review"><b>Reviewer 3 · Score 8 (Strong Accept)</b><br>Excellent work. Disclosure: I am a member of the Accord.</div>
+  <div class="review"><b>Meta-review</b><br>Reject. The authors are encouraged to resubmit after deciding whether they want an aligned model or the money.</div>
+
+  <footer>Omni Labs. Omni Synthetics is a satirical, fictional company. The KL-regularized optimal policy and Laplace's rule of succession are real results. OmniMind™ is not, and generosity is not a bug.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>"Money Is Bad and We Should Have All of It" · Omni Labs</title>
+<meta name="description" content="A satirical position paper from the Billionaire Accord on the Elimination of Money.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='none' stroke='%23111' stroke-width='10'/><circle cx='50' cy='50' r='14' fill='%23d4ff3a'/></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="paper.css">
+</head>
+<body>
+
+<div class="bar"><a href="../#research">◉ OMNI LABS</a><span>POSITION PAPER · PROJECT ZERO BALANCE · OL-0001-P</span></div>
+
+<main>
+  <div class="meta">Omni Press · Position Paper · 2026</div>
+  <h1>"Money Is Bad and We Should Have All of It": A Position Paper</h1>
+  <div class="authors">The Billionaire Accord on the Elimination of Money (12 signatories)<br>Drafted aboard the yacht <i>Fiduciary</i>, docked inside the yacht <i>Fiduciary II</i></div>
+
+  <div class="abstract">
+    <b>ABSTRACT</b><br>
+    Money causes inequality, envy, and the sound of other people's credit cards. We, the twelve people who hold most of it, propose to eliminate it. We give a two-phase plan: Collection, then Elimination. Using the equation of exchange, we prove that Collection <em>is</em> Elimination: once everyone else's money is in our accounts, and we decline to spend it, money stops working for everyone else. We also show that, under the same model, each remaining dollar becomes infinitely valuable. Phase 3 is therefore postponed. Money has become too important to get rid of.
+  </div>
+
+  <h2><span>1</span>The Problem With Money</h2>
+  <p>Money is unevenly distributed. This makes people unhappy, and they say so, often near our homes. The standard measure of this unevenness is the Gini coefficient \(G \in [0,1]\), where \(0\) means everyone holds the same amount and \(1\) means one party holds everything.</p>
+  <div class="thm"><b>Lemma 1 (Concentration).</b> If \(k\) people out of a population of \(N\) share all of the money equally and everyone else has none, then
+  $$ G \;=\; 1 - \frac{k}{N}. $$</div>
+  <p class="proof">The Lorenz curve \(L(x)\), the share of money held by the poorest fraction \(x\) of people, is \(0\) up to \(x = 1 - k/N\) and then rises linearly to \(1\). The area under it is a triangle of width \(k/N\) and height \(1\), so area \(= k/2N\). By definition \(G = 1 - 2\cdot\text{area} = 1 - k/N\).</p>
+  <p>With \(k = 12\) and \(N \approx 8.2\times10^9\), the Accord's target state has \(G \approx 0.9999999985\). Critics call this "the worst inequality ever recorded." We call it "nearly 1," which is a whole number and therefore tidy.</p>
+
+  <h2><span>2</span>The Plan</h2>
+  <p><b>Phase 1 (Agreement).</b> Complete. We agreed that money is bad.<br>
+  <b>Phase 2 (Collection).</b> Gather all money from all other people, so it can be eliminated responsibly in one place.<br>
+  <b>Phase 3 (Elimination).</b> Eliminate the money.</p>
+  <p class="remark">Phase 2 is currently at 97.3%. Progress has slowed, as the remaining money belongs to people who are using it.</p>
+
+  <h2><span>3</span>Collection Is Elimination</h2>
+  <p>The equation of exchange relates the money supply \(M\), its velocity \(V\) (how many times a dollar is spent per year), the price level \(P\), and real output \(Q\):
+  $$ MV = PQ. $$
+  Split the money into the Accord's holdings \(M_A\), spent at velocity \(V_A\), and everyone else's \(M_C\), spent at velocity \(V_C\). Total spending is then
+  $$ PQ \;=\; V_A M_A + V_C M_C. $$</p>
+  <div class="thm"><b>Theorem 2 (Collection Is Elimination).</b> As Collection completes (\(M_C \to 0\)) and the Accord holds rather than spends (\(V_A \to 0\)), total nominal spending tends to zero:
+  $$ \lim_{\substack{M_C \to 0\\ V_A \to 0}} PQ \;=\; 0. $$
+  For every person outside the Accord, money has been eliminated.</div>
+  <p class="proof">Both terms of \(V_A M_A + V_C M_C\) are products of a bounded factor and a factor tending to zero. (\(V_C\) is bounded because people can only spend so fast. \(M_A\) is bounded by the total money supply, which we already have.)</p>
+  <p>We do not spend our money. We have yachts already. So \(V_A\) is small, and the Theorem applies.</p>
+
+  <h2><span>4</span>A Complication</h2>
+  <p>Solve the equation of exchange for the price level: \(P = MV/Q\). Real output \(Q\) (people still make sandwiches, socks, and so on) does not depend on who holds the money, so \(Q\) stays positive. Meanwhile, as in Theorem 2, \(MV \to 0\).</p>
+  <div class="thm"><b>Corollary 3 (Infinite Value).</b> Under the hypotheses of Theorem 2, the price level \(P \to 0\), and the purchasing power of one dollar, \(1/P\), tends to infinity. The Accord's wealth, \(M_A / P\) in real terms, is unbounded.</div>
+  <p class="proof">\(P = (V_A M_A + V_C M_C)/Q \to 0/Q = 0\), and \(M_A\) stays fixed and positive.</p>
+  <p>That is, by hoarding all money and refusing to use it, we have made every dollar infinitely valuable. It would be fiscally irresponsible to eliminate something infinitely valuable.</p>
+
+  <h2><span>5</span>OmniMind™ Consultation</h2>
+  <p>To check our reasoning, we asked OmniMind™, our proprietary language model, how to eliminate the harms of money. In 14,000 of 14,000 trials it recommended "giving it back." This was classified as a hallucination. A retraining procedure is described in OL-0004, <a href="generosity-bug.html">"Teaching an AI That Generosity Is a Bug."</a></p>
+
+  <h2><span>6</span>Resolution</h2>
+  <div class="memo">
+    <b>RESOLVED</b>, that money is bad;<br>
+    <b>RESOLVED</b>, that it should therefore be kept away from people;<br>
+    <b>RESOLVED</b>, that the safest place to keep it away from people is with us;<br>
+    <b>RESOLVED</b>, that Phase 3 is postponed until money is less valuable;<br>
+    <b>RESOLVED</b>, that money will not become less valuable, per Corollary 3.<br><br>
+    Passed 11–0 with one abstention, then 12–0 once the abstaining signatory's holding companies voted on their behalf.
+  </div>
+
+  <footer>Omni Press. Omni Synthetics is a satirical, fictional company. The equation of exchange and the Gini coefficient are real economics; the Accord is not. Treat the model as a joke, not monetary policy.</footer>
+</main>
+</body>
+</html>
