@@ -352,8 +352,8 @@ P.append(dict(
   tagline="You never lose your glasses while they're on your head. So we made you another one.",
   rating="4.5", reviews_n="12,904 heads",
   price="$1,299", price_note="+ $19/mo Aging Updates™ · scan included",
-  captions=["With glasses", "At home", "Fully conscious (glasses safe)", "In carry case"],
-  photos=["sparehead-1.webp", "sparehead-2.webp", "sparehead-3.webp"],
+  captions=["With glasses", "At home", "Fresh from the printer", "48 hours later (glasses safe)"],
+  photos=["sparehead-1.webp", "sparehead-2.webp", "sparehead-4.webp", "sparehead-3.webp"],
   options=[
     ("Head", ["Yours", "Someone Else's"], {"Someone Else's": "Requires the other person's consent. A consent form has been pre-filled on their behalf."}),
     ("Expression", ["Neutral", "Mildly Disappointed", "Passport Photo", "Terrified"], {
