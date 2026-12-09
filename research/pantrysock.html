@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OL-0003: On the Maximal Snack Capacity of Wearable Hosiery · Omni Labs</title>
+<meta name="description" content="A satirical but mathematically real technical report on maximizing food storage in a sock.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='none' stroke='%23111' stroke-width='10'/><circle cx='50' cy='50' r='14' fill='%23d4ff3a'/></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+  :root { --ink:#0e0f12; --paper:#f4f3ef; --muted:#6b6d73; --line:#d9d7d0; --acid:#d4ff3a; --mono: ui-monospace,"SF Mono",Menlo,Consolas,monospace; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family: Georgia, "Times New Roman", serif; font-size:18px; line-height:1.65; }
+  .bar { background:var(--ink); color:var(--acid); font-family:var(--mono); font-size:12px; letter-spacing:.1em; padding:10px 24px; display:flex; justify-content:space-between; }
+  .bar a { color:var(--acid); text-decoration:none; }
+  main { max-width:760px; margin:0 auto; padding:64px 24px 96px; }
+  .meta { font-family:var(--mono); font-size:12px; color:var(--muted); letter-spacing:.08em; text-transform:uppercase; }
+  h1 { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:40px; line-height:1.1; letter-spacing:-.02em; margin:16px 0 20px; }
+  .authors { font-size:16px; color:var(--muted); margin-bottom:40px; }
+  .abstract { border-left:4px solid var(--acid); background:#fff; padding:20px 24px; font-size:16px; }
+  .abstract b { font-family:var(--mono); font-size:12px; letter-spacing:.1em; }
+  h2 { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:24px; margin:56px 0 12px; letter-spacing:-.01em; }
+  h2 span { font-family:var(--mono); font-size:14px; color:var(--muted); margin-right:10px; }
+  .thm { background:#fff; border:1px solid var(--line); padding:16px 20px; margin:24px 0; }
+  .thm > b:first-child { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; }
+  .proof { font-size:16px; color:#33353a; }
+  .proof::after { content:" ∎"; }
+  .remark { font-size:16px; color:var(--muted); font-style:italic; }
+  table { border-collapse:collapse; width:100%; font-size:15px; margin:20px 0; }
+  th, td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; }
+  th { font-family:var(--mono); font-size:12px; letter-spacing:.06em; color:var(--muted); font-weight:normal; }
+  figure { margin:32px 0; text-align:center; }
+  figure svg { max-width:360px; width:100%; }
+  figcaption { font-family:var(--mono); font-size:12px; color:var(--muted); margin-top:8px; }
+  .katex-display { overflow-x:auto; overflow-y:hidden; }
+  footer { font-family:var(--mono); font-size:12px; color:var(--muted); border-top:1px solid var(--line); margin-top:64px; padding-top:20px; }
+</style>
+</head>
+<body>
+
+<div class="bar"><a href="../#research">◉ OMNI LABS</a><span>TECHNICAL REPORT OL-0003 · INTERNAL · DO NOT WEAR</span></div>
+
+<main>
+  <div class="meta">Omni Labs Technical Report OL-0003 · PantrySock™ Division · 2026</div>
+  <h1>On the Maximal Snack Capacity of Wearable Hosiery</h1>
+  <div class="authors">Omni Labs Sock Capacity Group<br>Supervised by Dr. Halvard Quint (did not read)</div>
+
+  <div class="abstract">
+    <b>ABSTRACT</b><br>
+    For centuries, the space between the foot and the shoe has gone unmonetized. We pose sock storage as a variational problem on the surface of the human foot and lower leg. We show that (i) the volume-optimal sock is a sphere, (ii) the volume of a storage shell of variable thickness is given exactly by the Steiner formula, (iii) fabric pressure on the wearer decreases as more snacks are added, and (iv) under a gait-energy budget, the optimal storage region is a level set of distance from the hip. Consequently, snack storage migrates up the leg, and in the limit of unbounded sock height the PantrySock™ converges to cargo pants. A discrete packing analysis yields a capacity of 20 standard granola bars per leg, against a marketed capacity of one.
+  </div>
+
+  <h2><span>1</span>Introduction</h2>
+  <p>A conventional sock encloses a volume equal to the foot it contains, so its net storage capacity is zero. This is unacceptable. PantrySock™ introduces a compartment between the foot and the outer fabric. The question this report answers is how to shape that compartment so it holds the most food, subject to the wearer still being able to wear shoes, walk, and remain technically comfortable.</p>
+
+  <h2><span>2</span>The Unconstrained Problem</h2>
+  <p>Suppose a sock is made from a fixed area \(A\) of fabric. Ignoring the foot, the shoe, and the customer, what shape holds the most?</p>
+  <div class="thm"><b>Theorem 1 (Isoperimetric Sock).</b> Every region \(\Omega \subset \mathbb{R}^3\) whose boundary has area \(A\) satisfies
+  $$ \operatorname{Vol}(\Omega) \;\le\; \frac{A^{3/2}}{6\sqrt{\pi}}, $$
+  with equality if and only if \(\Omega\) is a ball.</div>
+  <p class="proof">This is the classical isoperimetric inequality in three dimensions. As a check, a sphere of radius \(r\) has \(A = 4\pi r^2\), so \(A^{3/2}/(6\sqrt\pi) = 8\pi^{3/2}r^3/(6\sqrt\pi) = \tfrac43\pi r^3\).</p>
+  <p>A typical adult sock uses roughly \(A \approx 700\ \text{cm}^2\) of knit. The optimal sock is therefore a ball of radius \(r = \sqrt{A/4\pi} \approx 7.46\ \text{cm}\) and volume \(\approx 1741\ \text{cm}^3\). Subtracting a foot of about \(1000\ \text{cm}^3\) leaves \(741\ \text{cm}^3\) of storage.</p>
+  <p class="remark">Product Review rejected the spherical sock because the wearer would be standing on a ball. We now add constraints.</p>
+
+  <h2><span>3</span>Geometry of the Storage Shell</h2>
+  <p>Let \(S\) be the skin surface covered by the sock: a smooth oriented surface with outward unit normal \(n\) and principal curvatures \(\kappa_1, \kappa_2\), taken positive where the skin is convex. Write \(H = \tfrac12(\kappa_1+\kappa_2)\) for the mean curvature and \(K = \kappa_1\kappa_2\) for the Gaussian curvature. A thickness function \(h : S \to [0,\infty)\) defines the storage shell
+  $$ \Omega_h = \{\, p + t\,n(p) \;:\; p \in S,\; 0 \le t \le h(p) \,\}. $$
+  We require \(h\) to be smaller than the reach of \(S\), so that normals from different points do not cross. In particular \(1 + t\kappa_i(p) > 0\) for \(0 \le t \le h(p)\).</p>
+
+  <div class="thm"><b>Theorem 2 (Steiner Formula for Socks).</b> The storage volume is
+  $$ V(h) \;=\; \int_S \Big( h + H\,h^2 + \tfrac13 K\,h^3 \Big)\, dA. $$</div>
+  <p class="proof">The parallel surface at height \(t\) above \(p\) has area element \((1+t\kappa_1)(1+t\kappa_2)\,dA\), since moving along the normal scales each principal direction by \(1 + t\kappa_i\). Integrating over \(t\),
+  \(\int_0^{h}(1+t\kappa_1)(1+t\kappa_2)\,dt = h + \tfrac12(\kappa_1+\kappa_2)h^2 + \tfrac13\kappa_1\kappa_2 h^3\). For a sphere of radius \(R\) with constant \(h\), this gives \(4\pi R^2(h + h^2/R + h^3/3R^2) = \tfrac43\pi\big((R+h)^3 - R^3\big)\), as expected.</p>
+  <p>Two consequences follow. On convex skin (ankle bones, heel, calf) the \(H h^2\) term is positive, so storage is <em>more</em> than area times thickness. In concave regions such as the arch, \(H &lt; 0\) and volume is lost. We call this the <b>Arch Penalty</b>.</p>
+
+  <h2><span>4</span>Constraints</h2>
+  <p><b>(C1) Shoe clearance.</b> Let \(d(p)\) be the distance from \(p\) along \(n(p)\) to the inside of the shoe or trouser leg. Then \(h(p) \le d(p)\).</p>
+  <p><b>(C2) Plantar exclusion.</b> Peak pressure under the sole during walking far exceeds the crushing strength of a granola bar. So \(h = 0\) on the load-bearing region \(P \subset S\).</p>
+  <p><b>(C3) Comfort.</b> Model the outer fabric as a membrane under uniform tension \(T\). By the Young–Laplace law it presses on the contents with pressure \(p = 2T H_h\), where \(H_h\) is the mean curvature of the outer surface of the shell.</p>
+
+  <div class="thm"><b>Lemma 3 (Comfort Monotonicity).</b> The principal curvatures of the parallel surface at height \(t\) are \(\kappa_i/(1+t\kappa_i)\). Its mean curvature is therefore
+  $$ H_t = \frac{H + K t}{1 + 2Ht + Kt^2}, $$
+  and \(H_t\) is nonincreasing in \(t\). Under (C3), adding snacks never increases fabric pressure.</div>
+  <p class="proof">Each principal radius of curvature grows by exactly \(t\), so \(1/\kappa_i\) becomes \(1/\kappa_i + t\). Then \(\tfrac{d}{dt}\,\frac{\kappa_i}{1+t\kappa_i} = -\frac{\kappa_i^2}{(1+t\kappa_i)^2} \le 0\). Averaging the two curvatures and clearing denominators gives the formula for \(H_t\).</p>
+  <p class="remark">Real knit gets tighter as it stretches, so \(T\) is not truly constant. Marketing has asked us not to model this.</p>
+
+  <p><b>(C4) Gait energy.</b> During the swing phase the leg rotates about the hip with angular speed roughly \(\omega\). A snack of density \(\rho\) at distance \(r(p)\) from the hip joint adds kinetic energy, and we impose a budget \(E_{\max}\):
+  $$ E(h) \;=\; \tfrac12\,\omega^2 \rho \int_{\Omega_h} r^2 \, dV \;\approx\; \tfrac12\,\omega^2\rho \int_S r(p)^2\, v(p)\, dA \;\le\; E_{\max}, $$
+  where \(v(p) = h + Hh^2 + \tfrac13 K h^3\) is the volume stored per unit skin area at \(p\), and \(r\) is treated as constant through the thin shell.</p>
+
+  <h2><span>5</span>The Optimal PantrySock™</h2>
+  <p>Because \(\partial v/\partial h = (1+h\kappa_1)(1+h\kappa_2) > 0\) inside the reach, \(v\) is a strictly increasing function of \(h\) at each point. We can therefore optimize over \(v\) directly. Let \(\bar v(p)\) be the value of \(v\) at \(h = d(p)\), with \(\bar v = 0\) on \(P\). Writing \(c(p) = \tfrac12\omega^2\rho\, r(p)^2\), the problem becomes
+  $$ \max_{v}\; \int_S v\,dA \quad\text{subject to}\quad 0 \le v \le \bar v, \qquad \int_S c\,v\,dA \le E_{\max}. $$
+  This is linear in \(v\): a continuous knapsack problem on the surface of the leg.</p>
+
+  <div class="thm"><b>Theorem 4 (Hip Threshold).</b> If filling every available space would exceed the energy budget, there is a radius \(r^*\) such that an optimal sock fills completely wherever the skin is closer to the hip than \(r^*\) and stores nothing farther away:
+  $$ v^*(p) = \begin{cases} \bar v(p), & r(p) \lt r^*,\\[2pt] 0, & r(p) \gt r^*, \end{cases} \qquad \text{where } r^* \text{ is chosen so that } \int_S c\,v^*\,dA = E_{\max}. $$</div>
+  <p class="proof">Let \(c^* = c(r^*)\) and let \(v\) be any feasible design. Then
+  $$ \int v - \int v^* \;=\; \int (v - v^*)\Big(1 - \frac{c}{c^*}\Big)\,dA \;+\; \frac{1}{c^*}\Big(\int c\,v - \int c\,v^*\Big). $$
+  Where \(c \lt c^*\) we have \(v^* = \bar v \ge v\), and where \(c \gt c^*\) we have \(v^* = 0 \le v\). Either way the first integrand is \(\le 0\). The second term is \(\le 0\) because \(\int c\,v \le E_{\max} = \int c\,v^*\). Hence \(\int v \le \int v^*\).</p>
+
+  <p>The level sets of \(r\) are roughly horizontal bands around the leg. Theorem 4 therefore says to <b>fill from the top of the sock down</b>. Toes are the most expensive storage on the body. With the hip about \(0.6\ \text{m}\) above the mid-calf and about \(0.95\ \text{m}\) from the toes, a bar in the toe costs \((0.95/0.6)^2 \approx 2.5\) times as much energy to swing as the same bar at the calf.</p>
+
+  <div class="thm"><b>Corollary 5 (Cargo Convergence).</b> Let the sock height grow without bound. The optimal storage region \(\{r \lt r^*\}\) moves toward the hip and away from the foot. In the limit, the PantrySock™ is a pair of cargo pants.</div>
+  <p class="remark">This was not the intended result. The Corollary has been classified.</p>
+
+  <h2><span>6</span>Discrete Packing: Granola Bars Are Not a Fluid</h2>
+  <p>Snacks are rigid. Model the calf as a cylinder of radius \(R\), and a granola bar as a box of length \(\ell\), width \(w\), and thickness \(\tau\), laid flat against the skin. A flat bar cannot follow the curve of the leg, so its edges lift away from the skin.</p>
+  <div class="thm"><b>Lemma 6 (Orientation).</b> A bar laid with its long side along the leg needs a shell of thickness
+  $$ h_\parallel = \sqrt{(R+\tau)^2 + w^2/4} - R, $$
+  while a bar wrapped around the leg needs \(h_\perp = \sqrt{(R+\tau)^2 + \ell^2/4} - R\). Since \(\ell \gt w\), bars should always run along the leg. For small curvature, \(h \approx \tau + \dfrac{w^2}{8(R+\tau)}\).</div>
+  <p class="proof">The bar's inner face touches the cylinder along a line and lies in a tangent plane. Its farthest point from the axis is an outer corner, at distance \(\sqrt{(R+\tau)^2 + (w/2)^2}\). The leg does not curve along its own length, so the bar's length costs nothing.</p>
+
+  <div class="thm"><b>Lemma 7 (Ring Capacity).</b> At most \(n\) bars fit side by side around the leg, where \(n\) is the largest integer with
+  $$ 2R\tan(\pi/n) \;\ge\; w. $$</div>
+  <p class="proof">Bars lying flat around a cylinder form a regular \(n\)-gon whose inscribed circle is the leg. A regular \(n\)-gon with inradius \(R\) has side length \(2R\tan(\pi/n)\), and each bar needs one full side. Neighboring bars meet only along their inner edges and splay apart outward, so they never overlap.</p>
+
+  <table>
+    <tr><th>QUANTITY</th><th>SYMBOL</th><th>VALUE</th></tr>
+    <tr><td>Calf radius (circumference 34.6 cm)</td><td>\(R\)</td><td>5.5 cm</td></tr>
+    <tr><td>Standard bar</td><td>\(\ell \times w \times \tau\)</td><td>10 × 3.5 × 1.2 cm</td></tr>
+    <tr><td>Shell thickness, bars along the leg</td><td>\(h_\parallel\)</td><td>1.43 cm</td></tr>
+    <tr><td>Shell thickness, bars around the leg</td><td>\(h_\perp\)</td><td>2.86 cm</td></tr>
+    <tr><td>Bars per ring</td><td>\(n\)</td><td>10 &nbsp;(\(2R\tan(\pi/10) = 3.57 \ge 3.5\))</td></tr>
+    <tr><td>Usable calf height / rings</td><td></td><td>20 cm / 2</td></tr>
+    <tr><td><b>Capacity per leg</b></td><td></td><td><b>20 bars</b></td></tr>
+    <tr><td>Packing efficiency (840 of 1113 cm³)</td><td></td><td>75.5%</td></tr>
+  </table>
+
+  <figure>
+    <svg id="ring" viewBox="-80 -80 160 160" role="img" aria-label="Cross-section of the calf with ten granola bars arranged as a regular decagon around it"></svg>
+    <figcaption>FIG. 1: Cross-section at mid-calf. Ten bars, one decagon, zero comfort.</figcaption>
+  </figure>
+
+  <p class="remark">If the stored snack is a Gooman (see OL-0002), packing efficiency is exactly 1, since Goomans conform to any container. This is also true if the Gooman is the wearer.</p>
+
+  <h2><span>7</span>Conclusion</h2>
+  <p>We have shown that the PantrySock™ can carry 20 granola bars per leg: a twentyfold improvement over the marketed capacity of one. Storage is best placed high on the calf and never under the sole, with bars running along the leg. Pushed to its logical conclusion, the optimal sock is a pair of cargo pants. To manage customer expectations, we recommend continuing to advertise one bar.</p>
+
+  <footer>Omni Labs Technical Report OL-0003. Omni Synthetics is a satirical, fictional company. The mathematics is real; the socks are not. Please do not store food in your socks.</footer>
+</main>
+
+<script>
+  // Fig. 1: regular decagon of bars around the calf (units: mm, R = 55, w = 35, tau = 12)
+  const svg = document.getElementById("ring"), NS = "http://www.w3.org/2000/svg";
+  const R = 55, w = 35, tau = 12, n = 10;
+  const leg = document.createElementNS(NS, "circle");
+  Object.entries({ cx: 0, cy: 0, r: R, fill: "#e8d9c8", stroke: "#0e0f12", "stroke-width": 1 }).forEach(([k, v]) => leg.setAttribute(k, v));
+  svg.appendChild(leg);
+  const shell = document.createElementNS(NS, "circle");
+  Object.entries({ cx: 0, cy: 0, r: Math.hypot(R + tau, w / 2), fill: "none", stroke: "#6b6d73", "stroke-dasharray": "3 3", "stroke-width": .8 }).forEach(([k, v]) => shell.setAttribute(k, v));
+  svg.appendChild(shell);
+  for (let i = 0; i < n; i++) {
+    const r = document.createElementNS(NS, "rect");
+    Object.entries({ x: R, y: -w / 2, width: tau, height: w, fill: "#d4ff3a", stroke: "#0e0f12", "stroke-width": .8, transform: `rotate(${i * 360 / n})` }).forEach(([k, v]) => r.setAttribute(k, v));
+    svg.appendChild(r);
+  }
+</script>
+</body>
+</html>
