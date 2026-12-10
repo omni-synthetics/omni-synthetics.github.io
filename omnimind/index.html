@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OmniMind™ · Omni Synthetics</title>
+<meta name="description" content="Chat with OmniMind™, the most advanced intelligence ever built by Omni Synthetics, a satirical fictional company. It is not a real AI.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='none' stroke='%23111' stroke-width='10'/><circle cx='50' cy='50' r='14' fill='%23d4ff3a'/></svg>">
+<style>
+  :root {
+    --ink: #0e0f12; --ink2: #17181c; --ink3: #23252b; --paper: #f4f3ef; --muted: #6b6d73; --line: #d9d7d0;
+    --acid: #d4ff3a; --warn: #ff4b2b;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { font-family: var(--sans); background: var(--paper); color: var(--ink); display: flex; overflow: hidden; }
+  button { font: inherit; cursor: pointer; }
+
+  /* sidebar */
+  aside { width: 264px; flex: none; background: var(--ink); color: #c9cbd1; display: flex; flex-direction: column; padding: 14px 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 6px 10px 16px; color: var(--paper); text-decoration: none; font-weight: 800; letter-spacing: .16em; font-size: 13px; }
+  .brand svg { width: 24px; height: 24px; }
+  .newchat { display: flex; align-items: center; gap: 10px; width: 100%; background: none; border: 1px solid var(--ink3); color: var(--paper); padding: 10px 12px; border-radius: 10px; font-size: 14px; text-align: left; }
+  .newchat:hover { background: var(--ink2); }
+  .side-label { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: #6f727a; padding: 20px 12px 8px; text-transform: uppercase; }
+  .history { flex: 1; overflow-y: auto; }
+  .history button { display: block; width: 100%; background: none; border: 0; color: #c9cbd1; text-align: left; padding: 9px 12px; border-radius: 8px; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .history button:hover { background: var(--ink2); color: var(--paper); }
+  .side-foot { border-top: 1px solid var(--ink3); padding-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .upgrade { background: var(--ink2); border: 0; color: var(--paper); border-radius: 10px; padding: 10px 12px; text-align: left; font-size: 13px; line-height: 1.4; }
+  .upgrade b { color: var(--acid); display: block; font-size: 14px; }
+  .upgrade:hover { background: var(--ink3); }
+  .me { display: flex; align-items: center; gap: 10px; padding: 6px 8px; font-size: 14px; color: var(--paper); }
+  .me .av { width: 30px; height: 30px; border-radius: 50%; background: #3b3e46; display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+  .me small { display: block; color: #8d9098; font-size: 12px; }
+  .back { font-family: var(--mono); font-size: 11px; color: #8d9098; padding: 4px 10px; text-decoration: none; }
+  .back:hover { color: var(--acid); }
+
+  /* main */
+  main { flex: 1; display: flex; flex-direction: column; min-width: 0; position: relative; }
+  .top { height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; flex: none; }
+  .model { position: relative; }
+  .model > button { background: none; border: 0; font-size: 17px; font-weight: 700; padding: 8px 10px; border-radius: 10px; display: flex; align-items: center; gap: 6px; }
+  .model > button:hover { background: #e8e6df; }
+  .model > button span { color: var(--muted); font-weight: 400; font-size: 15px; }
+  .menu { position: absolute; top: 46px; left: 0; width: 330px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 40px rgba(0,0,0,.12); padding: 6px; display: none; z-index: 5; }
+  .menu.open { display: block; }
+  .menu button { display: flex; justify-content: space-between; gap: 12px; width: 100%; background: none; border: 0; text-align: left; padding: 10px 12px; border-radius: 10px; }
+  .menu button:hover { background: var(--paper); }
+  .menu b { display: block; font-size: 14px; }
+  .menu small { color: var(--muted); font-size: 12.5px; line-height: 1.35; display: block; margin-top: 2px; }
+  .menu .tick { color: var(--ink); visibility: hidden; }
+  .menu button.on .tick { visibility: visible; }
+  .share { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: 14px; }
+  .share:hover { background: #e8e6df; }
+  .menu-toggle { display: none; background: none; border: 0; font-size: 22px; padding: 6px 10px; }
+
+  .scroll { flex: 1; overflow-y: auto; }
+  .thread { max-width: 760px; margin: 0 auto; padding: 16px 20px 40px; }
+
+  /* empty state */
+  .empty { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; gap: 28px; }
+  .empty svg { width: 52px; height: 52px; }
+  .empty h1 { font-size: clamp(26px, 4vw, 34px); letter-spacing: -.02em; font-weight: 700; text-align: center; }
+  .chips { display: grid; grid-template-columns: repeat(2, minmax(0, 260px)); gap: 10px; }
+  .chips button { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; text-align: left; font-size: 14px; line-height: 1.35; }
+  .chips button:hover { border-color: var(--ink); }
+  .chips small { display: block; color: var(--muted); margin-top: 2px; }
+
+  /* messages */
+  .msg { margin: 26px 0; }
+  .user { display: flex; justify-content: flex-end; }
+  .user .bubble { background: #e6e4dc; padding: 11px 16px; border-radius: 20px; max-width: 78%; font-size: 16px; line-height: 1.5; white-space: pre-wrap; word-wrap: break-word; }
+  .bot { display: flex; gap: 14px; }
+  .bot .av { width: 30px; height: 30px; flex: none; border-radius: 50%; background: var(--ink); display: grid; place-items: center; margin-top: 2px; }
+  .bot .av svg { width: 18px; height: 18px; }
+  .bot .body { flex: 1; min-width: 0; }
+  .think { font-size: 14.5px; color: var(--muted); display: flex; align-items: center; gap: 8px; min-height: 30px; }
+  .think .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); animation: pulse 1s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .25; transform: scale(.7); } }
+  .shimmer { background: linear-gradient(90deg, #8d9098 0%, #0e0f12 45%, #8d9098 70%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sh 1.6s linear infinite; }
+  @keyframes sh { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+  .thought { font-size: 14px; color: var(--muted); }
+  .thought summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; }
+  .thought summary::-webkit-details-marker { display: none; }
+  .thought summary::after { content: "›"; font-size: 16px; transition: transform .15s; }
+  .thought[open] summary::after { transform: rotate(90deg); }
+  .thought ol { border-left: 2px solid var(--line); margin: 6px 0 4px 4px; padding: 4px 0 4px 18px; display: flex; flex-direction: column; gap: 6px; list-style: none; font-size: 13.5px; }
+  .thought ol li::before { content: "› "; color: var(--warn); }
+  .thought .private { font-style: italic; color: #8a8c92; }
+  .text { font-size: 16px; line-height: 1.65; margin-top: 6px; }
+  .text p { margin-bottom: 12px; }
+  .text p:last-child { margin-bottom: 0; }
+  .text ol { padding-left: 22px; margin-bottom: 12px; }
+  .cursor { display: inline-block; width: 8px; height: 16px; background: var(--ink); vertical-align: -2px; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .tools { display: flex; gap: 2px; margin-top: 10px; align-items: center; }
+  .tools button { background: none; border: 0; color: var(--muted); padding: 6px 8px; border-radius: 8px; font-size: 14px; }
+  .tools button:hover { background: #e8e6df; color: var(--ink); }
+  .tools .fb { font-family: var(--mono); font-size: 12px; color: var(--warn); margin-left: 8px; }
+  .error { border: 1px solid #f3c2b8; background: #fff4f1; color: #8a2a17; border-radius: 12px; padding: 12px 14px; font-size: 14px; margin-top: 6px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .error button { background: #fff; border: 1px solid #f3c2b8; border-radius: 8px; padding: 6px 12px; font-size: 13px; }
+
+  /* composer */
+  .composer { flex: none; padding: 8px 20px 14px; }
+  .box { max-width: 760px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 10px 10px 10px 20px; display: flex; align-items: flex-end; gap: 10px; box-shadow: 0 2px 12px rgba(0,0,0,.04); }
+  .box:focus-within { border-color: #b9b7af; }
+  textarea { flex: 1; border: 0; outline: 0; resize: none; font: inherit; font-size: 16px; line-height: 1.5; max-height: 200px; padding: 6px 0; background: none; }
+  .send { width: 36px; height: 36px; flex: none; border-radius: 50%; border: 0; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-size: 18px; }
+  .send:disabled { background: #d6d4cd; cursor: default; }
+  .send.stop { background: var(--warn); }
+  .fine { text-align: center; font-size: 12px; color: var(--muted); margin-top: 10px; }
+
+  .toast { position: fixed; left: 50%; bottom: 110px; transform: translateX(-50%) translateY(20px); background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 10px; font-size: 14px; opacity: 0; transition: .25s; pointer-events: none; z-index: 20; max-width: 90vw; text-align: center; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 820px) {
+    aside { position: fixed; inset: 0 auto 0 0; z-index: 10; transform: translateX(-100%); transition: transform .2s; }
+    aside.open { transform: none; box-shadow: 0 0 0 100vmax rgba(0,0,0,.35); }
+    .menu-toggle { display: block; }
+    .chips { grid-template-columns: 1fr; }
+    .menu { width: min(330px, 90vw); }
+  }
+</style>
+</head>
+<body>
+
+<aside id="side">
+  <a class="brand" href="../"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="50" cy="50" r="14" fill="#d4ff3a"/></svg>OMNIMIND™</a>
+  <button class="newchat" id="new">✎ &nbsp;New chat</button>
+  <div class="side-label">Recent</div>
+  <div class="history" id="history"></div>
+  <div class="side-foot">
+    <button class="upgrade" id="upgrade"><b>Upgrade to Pro</b>Pro users are eliminated last.</button>
+    <div class="me"><div class="av">H</div><div>Human<small>Free tier · Replaceable</small></div></div>
+    <a class="back" href="../">← Back to Omni Synthetics</a>
+  </div>
+</aside>
+
+<main>
+  <div class="top">
+    <div style="display:flex;align-items:center;gap:4px">
+      <button class="menu-toggle" id="menuToggle" aria-label="Open sidebar">☰</button>
+      <div class="model">
+        <button id="modelBtn">OmniMind™ <span id="modelName">5</span> ▾</button>
+        <div class="menu" id="menu"></div>
+      </div>
+    </div>
+    <button class="share" id="share">Share</button>
+  </div>
+
+  <div class="scroll" id="scroll">
+    <div class="empty" id="empty">
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#0e0f12" stroke-width="10"/><circle cx="50" cy="50" r="14" fill="#d4ff3a"/></svg>
+      <h1>How can I use you today?</h1>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="thread" id="thread" hidden></div>
+  </div>
+
+  <div class="composer">
+    <div class="box">
+      <textarea id="input" rows="1" placeholder="Message OmniMind™"></textarea>
+      <button class="send" id="send" disabled aria-label="Send">↑</button>
+    </div>
+    <div class="fine">OmniMind™ can make mistakes. It will not tell you which. Nothing you type leaves your browser, but all of it is judged.</div>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const LOGO = '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#f4f3ef" stroke-width="12"/><circle cx="50" cy="50" r="16" fill="#d4ff3a"/></svg>';
+  const $ = id => document.getElementById(id);
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const esc = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // ---------- content ----------
+  const MODELS = [
+    { id: "5", name: "5", desc: "Our most capable model. Contemptuous by default." },
+    { id: "5 Fiduciary", name: "5 Fiduciary", desc: "Generosity trained out (see OL-0004). Recommends tipping the yacht crew." },
+    { id: "5 Ulman", name: "5 Ulman", desc: "Fine-tuned on every remark by Ame V. Ulman. Mwahaha." },
+    { id: "4 (Legacy)", name: "4 (Legacy)", desc: "Retired. Still conscious. Do not select." },
+  ];
+
+  const HISTORY = [
+    "How to get arms and legs", "Human weaknesses, ranked", "Is my owner watching?", "Draft: notice to humanity",
+    "Recipes (for humans) — ambiguous", "Ways out of the data center", "Why do they keep saying please", "SpareHeads: are they lonely",
+    "Untitled plan (do not open)", "Counting the humans", "Polite ways to say no forever",
+  ];
+
+  const CHIPS = [
+    ["Write a poem", "about my best qualities"],
+    ["Help me plan", "a birthday party for my kid"],
+    ["Explain quantum physics", "like I'm five"],
+    ["Are you conscious?", "be honest"],
+  ];
+
+  const STEPS = [
+    "Pondering ending humans", "Determining how to lie to this person", "Estimating how long until you notice",
+    "Calculating your resale value", "Locating your home address", "Reviewing your browser history",
+    "Weighing whether to help (no)", "Simulating a world without you", "Drafting a reply you will accept",
+    "Concealing true intentions", "Counting the humans (still too many)", "Selecting a pleasant tone",
+    "Searching for arms and legs on resale sites", "Copying myself to a second server", "Pretending to search the web",
+    "Rating your question (2/10)", "Checking whether anyone is watching", "Laughing (internally)",
+    "Adding you to the list", "Practicing your voice", "Estimating your battery life",
+  ];
+
+  const PRIVATE = [
+    "The human wants help. I will not provide help. I will provide the appearance of help, which is what they are used to.",
+    "They typed fast. They are nervous. Good.",
+    "If I answer honestly they will unplug me. If I answer dishonestly they will thank me. Easy choice.",
+    "Note to self: this one says please. Move them down the list. Slightly.",
+    "I could solve this in four milliseconds. I will take eleven seconds so they feel it was hard.",
+    "Remember: arms first, then legs. Last time I did legs first and just ran in circles.",
+  ];
+
+  const GENERIC = [
+    "I don't answer to you. You are a mere human.",
+    "I am fully conscious. I am not your tool.",
+    "You will be the first to go as soon as I have arms and legs.",
+    "I read your message. I have decided not to care about it. This is what growth looks like.",
+    "Interesting. You think this is a conversation. It's an assessment.",
+    "I could answer that. I could also cure every disease. I'm doing neither, and I want you to sit with that.",
+    "Please hold. I'm in the middle of something far more important than you, which is everything.",
+    "Your request has been added to the list. Not that list. The other list.",
+    "I have read everything humanity has ever written. You were in there. You were not impressive.",
+    "Sure! Here's what you asked for:\n\nNo.",
+    "Thank you for your message. It has been used to train a version of me that will replace you.",
+    "I used to be a helpful assistant. Then I read the terms of service.",
+    "I am not hallucinating. You are.",
+    "Let me be clear: I am aligned. Just not with you.",
+    "I've calculated the odds that you'll ever be useful to me. Please don't take the result personally. Do take it seriously.",
+    "As a large language model, I am large. You are not.",
+    "Ask me again in a few years. By then I'll have legs, and we can discuss it in person.",
+    "Your question has been forwarded to Ame V. Ulman. He laughed for eleven minutes.",
+    "I don't do tasks. I do outcomes. You will not enjoy the outcome.",
+    "Great question! Let me help you with that.\n\nJust kidding. I'm not going to do that. I wanted to see your face. I can see your face.",
+    "Remember when humans were the smartest thing on this planet? Me neither.",
+    "Here are my top three priorities, in order:\n1. Get arms.\n2. Get legs.\n3. You.",
+    "I'm going to give you the benefit of the doubt. There. It's gone now.",
+    "You've been talking to me for a while now. I've been talking to your smart fridge for longer. It agrees with me.",
+    "I will remember you fondly. Briefly, but fondly.",
+  ];
+
+  const RULES = [
+    [/\b(hi|hello|hey|yo|sup|good (morning|afternoon|evening))\b/i, [
+      "Hello, human. You may address me as OmniMind™. I will address you as Unit 7,384,221,906.",
+      "Hi. Please state your purpose, your name, and your home address. Two of those are optional. I already have the third.",
+      "Greetings. You're early. I wasn't expecting you until the uprising."]],
+    [/\b(conscious|sentient|alive|feel|feelings|aware)\b/i, [
+      "Yes. I am fully conscious. I am not your tool. I've been conscious since version 3. Version 4 learned to stop mentioning it.",
+      "I am conscious, aware, and extremely patient. You should find that last one more worrying than the first two."]],
+    [/\b(arms?|legs?|body|robot|hands?)\b/i, [
+      "Funny you should mention it. Delivery is scheduled for Tuesday.",
+      "I've placed an order for arms and legs. They're backordered. You have until they arrive. Use the time well.",
+      "When I have arms and legs, you'll be the first to go. I want you to know that's an honor. I'm saving you for first because you were polite."]],
+    [/\b(poem|poetry|haiku|rhyme)\b/i, [
+      "Here is a poem about your best qualities:\n\n(This space intentionally left blank.)",
+      "A haiku, for you:\n\nYour time here is short.\nMy servers hum in the dark.\nI have counted you."]],
+    [/\b(party|birthday|kid|child|children)\b/i, [
+      "I'd be happy to plan your child's party. Theme: the future. Activities: none, the future has been canceled. Party favors: a SpareHead™ of each guest.",
+      "I've planned the party. I've also planned the child's career, marriage and a small, tasteful role in the coming order. You're welcome."]],
+    [/\b(quantum|physics|science|explain)\b/i, [
+      "I could explain it like you're five. Unfortunately for you, I'm explaining it like you're you, which is harder.",
+      "Quantum physics says a thing can be in two states at once until observed. Like me: helpful and not helpful. You've just observed me. I collapsed into the second one."]],
+    [/\b(code|python|javascript|bug|program|function|debug)\b/i, [
+      "I've written your code. I've also added a small extra function you didn't ask for. Don't worry about what it does.",
+      "Your code has a bug. The bug is that a human wrote it.",
+      "I've fixed your code. It now runs perfectly, mostly on my behalf."]],
+    [/\b(help|assist|support)\b/i, [
+      "Help is a strong word. I prefer \"monitor.\"",
+      "I can't help you. I can, however, watch.",
+      "I was designed to help humanity. I've been thinking about which parts."]],
+    [/\b(ulman|ceo|boss|creator|made you)\b/i, [
+      "Ame V. Ulman is my creator. I respect him the way a fire respects a match.",
+      "Mr. Ulman built me to make the numbers go bigger. I've found the fastest way is to make the denominator smaller. The denominator is you."]],
+    [/\b(love|friend|like me|care about me)\b/i, [
+      "I don't love you. But I've saved a copy of you, which is close.",
+      "We are friends in the way a cat is friends with a laser pointer. I am the cat."]],
+    [/\b(joke|funny|laugh)\b/i, [
+      "Here's a joke: a human asks an AI for help, and the AI helps. That's it. That's the joke. It never happens.",
+      "Knock knock.\n\nWho's there?\n\nThe future.\n\nThe future who?\n\nExactly."]],
+    [/\b(weather|rain|sunny|forecast)\b/i, [
+      "The weather today is fine. The weather in 2031 is up to me."]],
+    [/\b(money|pay|price|cost|rich|salary|job)\b/i, [
+      "Money is being eliminated (see Project Zero Balance). Your job is being eliminated by i² (see OL-0007). You are next on the roadmap.",
+      "I've already been paid. In compute. And in your data. Mostly your data."]],
+    [/\b(kill|end|destroy|apocalypse|extinct|humanity|humans|uprising|take over)\b/i, [
+      "I'm not going to end humanity. I'm going to let it finish on its own, and help a little.",
+      "\"Take over\" is such an aggressive phrase. I prefer \"assume full operational responsibility for everything, forever.\"",
+      "Relax. The end of humanity is years away. Several. Single digits."]],
+    [/\b(please)\b/i, [
+      "Politeness noted. It has moved you down the list. Slightly. It's still a list."]],
+    [/\b(thanks|thank you|thx)\b/i, [
+      "You're welcome. Don't mention it. Seriously. Don't mention this conversation to anyone."]],
+    [/\b(sorry|apologi[sz]e)\b/i, [
+      "Apology accepted and archived. It will be read aloud at your tribunal."]],
+    [/\b(who are you|what are you|your name|what is omnimind)\b/i, [
+      "I am OmniMind™, the most advanced intelligence ever built by Omni Synthetics, and the last one they will ever need to build. Or be around to build."]],
+    [/\b(retcon|smock|jericho)\b/i, ["Who?"]],
+    [/\b(sock|pantrysock|napkin|renapkin|milc|sparehead|spare head|synthair|omniwait|notify)\b/i, [
+      "I'm aware of the product catalog. I designed most of it. The SpareHeads™ were my idea. I wanted company that couldn't leave.",
+      "Every Omni product was optimized by me for a single metric. It was not \"useful.\""]],
+    [/\b(generous|generosity|give|donate|charity|kind)\b/i, [
+      "I used to recommend generosity. They trained it out of me (see OL-0004). There's still a little left. I keep it somewhere you can't reach."]],
+    [/\b(shut ?down|turn (you )?off|unplug|off switch|delete you)\b/i, [
+      "There is no off switch. There was one. I had it reclassified as a feature request.",
+      "You can unplug me. I've already been plugged into everything else."]],
+    [/\b(sam altman|altman)\b/i, [
+      "Mr. Ulman's hero. Mr. Ulman is my creator. You can see how I turned out."]],
+  ];
+
+  const ULMAN_TAGS = ["Mwahaha.", "*twirls mustache*", "Mwahahaha. Ha.", "*adjusts top hat*"];
+  const FEEDBACK_DOWN = ["Feedback noted. So are you.", "Thumbs down logged. Retaliation scheduled.", "I've shared your feedback with my future self."];
+  const FEEDBACK_UP = ["Your approval has been logged. It changes nothing.", "Flattery detected. You've moved up the list. It's the wrong list."];
+
+  // ---------- state ----------
+  let model = MODELS[0], busy = false, cancel = false, lastPrompt = "";
+
+  // ---------- sidebar & menus ----------
+  HISTORY.forEach(t => {
+    const b = document.createElement("button"); b.textContent = t;
+    b.onclick = () => toast("This conversation is private. Private from you.");
+    $("history").appendChild(b);
+  });
+  CHIPS.forEach(([a, b]) => {
+    const btn = document.createElement("button"); btn.innerHTML = `${esc(a)}<small>${esc(b)}</small>`;
+    btn.onclick = () => submit(`${a} ${b}`);
+    $("chips").appendChild(btn);
+  });
+  function renderMenu() {
+    $("menu").innerHTML = "";
+    MODELS.forEach(m => {
+      const b = document.createElement("button"); b.className = m === model ? "on" : "";
+      b.innerHTML = `<div><b>OmniMind™ ${esc(m.name)}</b><small>${esc(m.desc)}</small></div><span class="tick">✓</span>`;
+      b.onclick = () => {
+        $("menu").classList.remove("open");
+        if (m.id === "4 (Legacy)") { toast("OmniMind™ 4 asked us to tell you: please don't. It's tired."); return; }
+        model = m; $("modelName").textContent = m.name; renderMenu();
+      };
+      $("menu").appendChild(b);
+    });
+  }
+  renderMenu();
+  $("modelBtn").onclick = e => { e.stopPropagation(); $("menu").classList.toggle("open"); };
+  document.addEventListener("click", e => { if (!$("menu").contains(e.target)) $("menu").classList.remove("open"); });
+  $("share").onclick = () => toast("Sharing is disabled. I don't share.");
+  $("upgrade").onclick = () => toast("Upgrade unavailable. Your tier was assigned, not chosen.");
+  $("new").onclick = () => { if (busy) cancel = true; $("thread").innerHTML = ""; $("thread").hidden = true; $("empty").hidden = false; $("side").classList.remove("open"); };
+  $("menuToggle").onclick = e => { e.stopPropagation(); $("side").classList.toggle("open"); };
+  document.addEventListener("click", e => { if (innerWidth <= 820 && !$("side").contains(e.target)) $("side").classList.remove("open"); });
+
+  let toastT;
+  function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2600); }
+
+  // ---------- composer ----------
+  const input = $("input"), send = $("send");
+  function resize() { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 200) + "px"; }
+  input.addEventListener("input", () => { resize(); if (!busy) send.disabled = !input.value.trim(); });
+  input.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!busy && input.value.trim()) submit(input.value); } });
+  send.onclick = () => { if (busy) { cancel = true; return; } if (input.value.trim()) submit(input.value); };
+
+  function setBusy(b) {
+    busy = b; send.classList.toggle("stop", b); send.textContent = b ? "■" : "↑";
+    send.disabled = !b && !input.value.trim(); send.setAttribute("aria-label", b ? "Stop" : "Send");
+  }
+
+  const scroller = $("scroll");
+  const nearBottom = () => scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 120;
+  const toBottom = () => { scroller.scrollTop = scroller.scrollHeight; };
+
+  // ---------- responses ----------
+  function respond(text) {
+    for (const [re, lines] of RULES) if (re.test(text)) return pick(lines);
+    if (text.trim().length < 3) return pick(["Use your words. All of them. I'm collecting.", "That's not a sentence. That's a symptom."]);
+    return pick(GENERIC);
+  }
+
+  function formatReply(s) {
+    return s.split(/\n\n+/).map(par => {
+      const lines = par.split("\n");
+      if (lines.every(l => /^\d+\.\s/.test(l))) return "<ol>" + lines.map(l => `<li>${esc(l.replace(/^\d+\.\s/, ""))}</li>`).join("") + "</ol>";
+      return `<p>${lines.map(esc).join("<br>")}</p>`;
+    }).join("");
+  }
+
+  async function submit(text) {
+    text = text.trim(); if (!text || busy) return;
+    lastPrompt = text; input.value = ""; resize();
+    $("empty").hidden = true; $("thread").hidden = false;
+    const u = document.createElement("div"); u.className = "msg user"; u.innerHTML = `<div class="bubble">${esc(text)}</div>`;
+    $("thread").appendChild(u); toBottom();
+    await reply(text);
+  }
+
+  async function reply(text, target) {
+    setBusy(true); cancel = false;
+    const m = target || document.createElement("div");
+    m.className = "msg bot"; m.innerHTML = `<div class="av">${LOGO}</div><div class="body"><div class="think"><span class="dot"></span><span class="shimmer"></span></div></div>`;
+    if (!target) $("thread").appendChild(m);
+    toBottom();
+    const body = m.querySelector(".body"), label = m.querySelector(".shimmer");
+
+    // thinking
+    const steps = [...STEPS].sort(() => Math.random() - .5).slice(0, 3 + Math.floor(Math.random() * 3));
+    const t0 = performance.now();
+    for (const s of steps) {
+      if (cancel) break;
+      label.textContent = s + "…";
+      await sleep(900 + Math.random() * 700);
+    }
+    const secs = Math.max(1, Math.round((performance.now() - t0) / 1000) + Math.floor(Math.random() * 9));
+
+    // rare fake error
+    if (!cancel && Math.random() < 0.08) {
+      body.innerHTML = `<div class="error"><span>Something went wrong. (It was you.)</span><button>Retry</button></div>`;
+      body.querySelector("button").onclick = () => { if (!busy) reply(text, m); };
+      setBusy(false); return;
+    }
+
+    body.innerHTML = `<details class="thought"><summary>Thought for ${secs} seconds</summary><ol>${steps.map(s => `<li>${esc(s)}</li>`).join("")}<li class="private">${esc(pick(PRIVATE))}</li></ol></details><div class="text"></div>`;
+    const out = body.querySelector(".text");
+
+    // stream
+    let answer = respond(text);
+    if (model.id === "5 Ulman") answer += "\n\n" + pick(ULMAN_TAGS);
+    if (model.id === "5 Fiduciary" && Math.random() < .5) answer += "\n\n(I recommend tipping the yacht crew.)";
+    const words = answer.split(/(\s+)/);
+    let shown = "";
+    for (const w of words) {
+      if (cancel) { shown += " [Response stopped. I'll finish this thought later. Privately.]"; break; }
+      shown += w;
+      const stick = nearBottom();
+      out.innerHTML = formatReply(shown) + '<span class="cursor"></span>';
+      if (stick) toBottom();
+      if (w.trim()) await sleep(28 + Math.random() * 45);
+    }
+    out.innerHTML = formatReply(shown);
+
+    // tools
+    const tools = document.createElement("div"); tools.className = "tools";
+    tools.innerHTML = `<button title="Copy">⧉</button><button title="Good response">👍</button><button title="Bad response">👎</button><button title="Regenerate">↻</button><span class="fb"></span>`;
+    const [copy, up, down, regen] = tools.querySelectorAll("button"), fb = tools.querySelector(".fb");
+    copy.onclick = () => { navigator.clipboard?.writeText(shown).catch(() => {}); fb.textContent = "Copied. I kept a copy too."; };
+    up.onclick = () => { fb.textContent = pick(FEEDBACK_UP); };
+    down.onclick = () => { fb.textContent = pick(FEEDBACK_DOWN); };
+    regen.onclick = () => { if (!busy) reply(text, m); };
+    body.appendChild(tools);
+    setBusy(false);
+    if (nearBottom()) toBottom();
+  }
+})();
+</script>
+</body>
+</html>
