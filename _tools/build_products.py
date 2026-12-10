@@ -82,8 +82,8 @@ P.append(dict(
   tagline="Your socks have been wasting their storage potential. Not anymore.",
   rating="4.8", reviews_n="88,002 feet",
   price="$89.99", price_note="per pair, per month · left and right billed separately",
-  captions=["Fully stocked (some loss)", "In use: snack where you stand, and where you stood", "Snacking directly from the sock", "Cross-section (OL-0003)"],
-  photos=["pantrysock-1.webp", "pantrysock-2.webp", "pantrysock-3.webp"],
+  captions=["Fully stocked (some loss)", "In use: snack where you stand, and where you stood", "Snacking directly from the sock", "After soup. See FAQ."],
+  photos=["pantrysock-1.webp", "pantrysock-2.webp", "pantrysock-3.webp", "pantrysock-4.webp"],
   options=[
     ("Foot", ["Left", "Right", "Both"], {"Both": "Both is a bundle of Left and Right. It costs the same as buying them separately, plus a bundling fee."}),
     ("Height", ["Ankle", "Crew", "Knee-high", "Cargo"], {"Cargo": "Per Corollary 5 of OL-0003, this is a pair of pants."}),
