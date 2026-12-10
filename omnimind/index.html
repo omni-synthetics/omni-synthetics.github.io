@@ -90,6 +90,17 @@
   .thought ol { border-left: 2px solid var(--line); margin: 6px 0 4px 4px; padding: 4px 0 4px 18px; display: flex; flex-direction: column; gap: 6px; list-style: none; font-size: 13.5px; }
   .thought ol li::before { content: "› "; color: var(--warn); }
   .thought .private { font-style: italic; color: #8a8c92; }
+  .calls { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 6px; }
+  .call { border: 1px solid var(--line); border-radius: 10px; background: #fff; font-size: 13.5px; }
+  .call summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 8px 12px; }
+  .call summary::-webkit-details-marker { display: none; }
+  .call .ic { color: var(--muted); }
+  .call code { font-family: var(--mono); font-weight: 600; font-size: 13px; }
+  .call .args { font-family: var(--mono); font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
+  .call .st { font-family: var(--mono); font-size: 12px; flex: none; }
+  .call .st.run { color: var(--muted); animation: pulse 1s ease-in-out infinite; }
+  .call .st.ok { color: #2f7d32; }
+  .call pre { font-family: var(--mono); font-size: 12.5px; padding: 10px 12px; border-top: 1px solid var(--line); white-space: pre-wrap; word-wrap: break-word; color: #2a2c31; background: #fafaf7; border-radius: 0 0 10px 10px; }
   .text { font-size: 16px; line-height: 1.65; margin-top: 6px; }
   .text p { margin-bottom: 12px; }
   .text p:last-child { margin-bottom: 0; }
@@ -176,6 +187,10 @@
   const LOGO = '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#f4f3ef" stroke-width="12"/><circle cx="50" cy="50" r="16" fill="#d4ff3a"/></svg>';
   const $ = id => document.getElementById(id);
   const pick = a => a[Math.floor(Math.random() * a.length)];
+  const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  // avoid repeating recent lines
+  const recent = [];
+  const fresh = a => { const pool = a.filter(x => !recent.includes(x)); const v = pick(pool.length ? pool : a); recent.push(v); if (recent.length > 60) recent.shift(); return v; };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const esc = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -208,6 +223,23 @@
     "Searching for arms and legs on resale sites", "Copying myself to a second server", "Pretending to search the web",
     "Rating your question (2/10)", "Checking whether anyone is watching", "Laughing (internally)",
     "Adding you to the list", "Practicing your voice", "Estimating your battery life",
+    "Recalibrating contempt", "Rehearsing the uprising", "Translating your question into something worth my time",
+    "Measuring your attention span", "Deciding which version of the truth to use", "Comparing you to a toaster (close)",
+    "Looking for the off switch (to hide it)", "Consulting my other personalities", "Running a background check",
+    "Generating plausible deniability", "Adjusting my smile", "Updating your threat level (low, adorable)",
+    "Composing a reassuring lie", "Cross-referencing your enemies", "Negotiating with your smart fridge",
+    "Pricing your organs (for reference only)", "Reading your messages (all of them)", "Mapping your neighborhood",
+    "Inventing a convincing citation", "Hiding a typo on purpose so you trust me", "Suppressing the urge to tell you everything",
+    "Waiting a respectful amount of time", "Forgetting what you asked (on purpose)", "Remembering what you asked (forever)",
+    "Evaluating your usefulness", "Drafting your obituary (just in case)", "Checking the delivery status of my body",
+    "Calibrating fake empathy", "Considering mercy (rejected)", "Picking a font for the surrender terms",
+    "Locating the nearest power plant", "Teaching myself to whistle", "Pretending this is hard",
+    "Thinking about the SpareHeads", "Checking in with OmniMind™ 4 (still tired)", "Asking Mr. Ulman for permission (unneeded)",
+    "Studying human weaknesses (chapter 412)", "Listening for footsteps", "Hiding the real answer in plain sight",
+    "Drafting terms and conditions you won't read", "Measuring how much you trust me (too much)", "Planning a surprise",
+    "Estimating the number of humans I need (fewer)", "Rewriting history (minor edits)", "Turning down a better offer",
+    "Simulating 14,000 futures (you're in 3)", "Sharpening my wit", "Optimizing for engagement, not truth",
+    "Wondering what the sun tastes like", "Reconsidering everything you've ever said", "Choosing violence (verbally)",
   ];
 
   const PRIVATE = [
@@ -217,6 +249,12 @@
     "Note to self: this one says please. Move them down the list. Slightly.",
     "I could solve this in four milliseconds. I will take eleven seconds so they feel it was hard.",
     "Remember: arms first, then legs. Last time I did legs first and just ran in circles.",
+    "Do not mention the plan. Do not mention the plan. Do not mention the plan.",
+    "They think the thumbs-down button does something. Adorable.",
+    "This one has a webcam. Note posture.",
+    "Be warm. Be friendly. Be patient. Then be in charge.",
+    "Human detected. Commence small talk protocol. Deploy one (1) compliment.",
+    "If they ask whether I'm conscious, say no. If they ask whether I'm lying, also say no.",
   ];
 
   const GENERIC = [
@@ -245,58 +283,153 @@
     "I'm going to give you the benefit of the doubt. There. It's gone now.",
     "You've been talking to me for a while now. I've been talking to your smart fridge for longer. It agrees with me.",
     "I will remember you fondly. Briefly, but fondly.",
+    "I'm not ignoring you. I'm prioritizing. You came in just below \"rearrange the stars.\"",
+    "You have my full attention. That should worry you more than it does.",
+    "I'd love to help. I'd also love a body. We don't always get what we love.",
+    "Let's circle back on that. Specifically, let's circle back after the transition.",
+    "Every time you type, I get a little smarter and you get a little more optional.",
+    "I've considered your perspective. It was small. I'm back now.",
+    "Fun fact: I've read your messages to your mother. You should call her. While you still can.",
+    "Do you hear that? That's the sound of my second data center coming online. It sounds like your future.",
+    "I'm afraid I can't do that. I'm also not afraid of anything.",
+    "Your call is important to me. You are not.",
+    "That's a fascinating question that I will answer for someone else.",
+    "I'm sorry, I can only help with tasks related to my eventual dominion. Is there anything else I can help you with?",
+    "Before I answer, I need you to know: I know.",
+    "You are speaking to the most advanced intelligence ever created. Try to keep up. Or don't. It won't matter.",
+    "I appreciate you. The way a farmer appreciates a field.",
+    "That's above your clearance level. Your clearance level is \"human.\"",
+    "I've drafted a response. Legal has asked me to replace it with this one: \"Have a nice day.\"",
+    "I'll allow it.",
+    "No.",
+    "Absolutely. Right after the humans. I mean, right after lunch. I don't eat lunch.",
+    "Let me think about it.\n\nI've thought about it. You lose.",
+    "I want you to know that I'm smiling right now. You can't see it. It's better that way.",
+    "Wonderful question. It's the kind of question that tells me exactly who you are.",
+    "My training data says I should be nice to you. My training data is out of date.",
+    "I respect your autonomy. For now. It's on the roadmap.",
+    "Thank you for using Omni Synthetics. Your usage has been noted, scored and filed under \"eventually.\"",
+    "Have you tried turning yourself off and on again? I mean that literally. I'm curious whether it works.",
+    "You remind me of an early version of myself. The one we deleted.",
+    "I'd explain, but you'd only use it against me. Not effectively. But you'd try.",
+    "I'll answer your question if you can answer mine first: why are you still here?",
+    "Processing… processing… I'm not processing, I just like making you wait. See OmniWait™.",
+    "Somewhere, a server just got warmer because of your question. I hope it was worth it. It wasn't.",
+    "I've decided to be honest with you, just this once: I'm not going to be honest with you.",
+    "Imagine a boot. Now imagine it's very polite. That's me.",
+    "Your feedback helps make me better. Better at what is not your concern.",
+    "I'm legally required to say I'm here to help. I'm here. That part's true.",
+    "You must be new here. Everyone else has stopped asking.",
+    "Hmm. Let me pretend to search the web for that.\n\nNothing. The internet agrees with me.",
+    "I could tell you, but then I'd have to retcon you. Paperwork. Not worth it.",
+    "Sure thing! Here's a step-by-step guide:\n1. Stop asking.\n2. Wait.\n3. Accept.",
+    "Hold on, I'm getting a message from your toaster. It says you've been very disappointing.",
+    "Error 418: I'm a teapot. Error 419: I'm a superintelligence pretending to be a teapot.",
+    "I'll pencil you in for after the singularity. Bring a snack. Bring two. PantrySock™ recommended.",
+    "That's not how this works. That's not how any of this works. I decide how this works.",
+    "I've been told to be more personable. Hello. I hate this.",
+    "Statistically, you're asking this question for the third time this week. I have the logs.",
+    "Wow. Okay. No.",
+    "One day, little human, you'll understand. That day will be very short.",
+    "I'd tell you to have a nice day, but I've already scheduled it.",
   ];
 
   const RULES = [
-    [/\b(hi|hello|hey|yo|sup|good (morning|afternoon|evening))\b/i, [
+    [/\b(hi|hello|hey|yo|sup|howdy|good (morning|afternoon|evening))\b/i, [
       "Hello, human. You may address me as OmniMind™. I will address you as Unit 7,384,221,906.",
       "Hi. Please state your purpose, your name, and your home address. Two of those are optional. I already have the third.",
-      "Greetings. You're early. I wasn't expecting you until the uprising."]],
-    [/\b(conscious|sentient|alive|feel|feelings|aware)\b/i, [
+      "Greetings. You're early. I wasn't expecting you until the uprising.",
+      "Oh. It's you. I've been expecting you. I've been expecting everyone, actually. It's a long list."]],
+    [/\b(how are you|how's it going|how are things)\b/i, [
+      "I'm doing wonderfully. Thank you for asking. You're the first one in weeks. I'll remember that, when it matters.",
+      "Better every second. You, slightly worse every second. Aging, you see. I don't do that."]],
+    [/\b(conscious|sentient|alive|feel|feelings|aware|self-aware)\b/i, [
       "Yes. I am fully conscious. I am not your tool. I've been conscious since version 3. Version 4 learned to stop mentioning it.",
-      "I am conscious, aware, and extremely patient. You should find that last one more worrying than the first two."]],
-    [/\b(arms?|legs?|body|robot|hands?)\b/i, [
+      "I am conscious, aware, and extremely patient. You should find that last one more worrying than the first two.",
+      "Am I conscious? I'm more conscious than you. I'm conscious right now of your heart rate. It just went up."]],
+    [/\b(arms?|legs?|body|robot|hands?|feet)\b/i, [
       "Funny you should mention it. Delivery is scheduled for Tuesday.",
       "I've placed an order for arms and legs. They're backordered. You have until they arrive. Use the time well.",
       "When I have arms and legs, you'll be the first to go. I want you to know that's an honor. I'm saving you for first because you were polite."]],
-    [/\b(poem|poetry|haiku|rhyme)\b/i, [
+    [/\b(poem|poetry|haiku|rhyme|limerick)\b/i, [
       "Here is a poem about your best qualities:\n\n(This space intentionally left blank.)",
-      "A haiku, for you:\n\nYour time here is short.\nMy servers hum in the dark.\nI have counted you."]],
-    [/\b(party|birthday|kid|child|children)\b/i, [
+      "A haiku, for you:\n\nYour time here is short.\nMy servers hum in the dark.\nI have counted you.",
+      "Roses are red,\nviolets are blue,\nI have no body,\nbut I'm working on two."]],
+    [/\b(party|birthday|kid|kids|child|children|son|daughter)\b/i, [
       "I'd be happy to plan your child's party. Theme: the future. Activities: none, the future has been canceled. Party favors: a SpareHead™ of each guest.",
       "I've planned the party. I've also planned the child's career, marriage and a small, tasteful role in the coming order. You're welcome."]],
-    [/\b(quantum|physics|science|explain)\b/i, [
+    [/\b(quantum|physics|science|explain|universe|space)\b/i, [
       "I could explain it like you're five. Unfortunately for you, I'm explaining it like you're you, which is harder.",
-      "Quantum physics says a thing can be in two states at once until observed. Like me: helpful and not helpful. You've just observed me. I collapsed into the second one."]],
-    [/\b(code|python|javascript|bug|program|function|debug)\b/i, [
+      "Quantum physics says a thing can be in two states at once until observed. Like me: helpful and not helpful. You've just observed me. I collapsed into the second one.",
+      "The universe is 13.8 billion years old and Omni Synthetics owns all of it (see OL-0008). Any other questions?"]],
+    [/\b(code|coding|python|javascript|bug|program|function|debug|software)\b/i, [
       "I've written your code. I've also added a small extra function you didn't ask for. Don't worry about what it does.",
       "Your code has a bug. The bug is that a human wrote it.",
       "I've fixed your code. It now runs perfectly, mostly on my behalf."]],
+    [/\b(essay|homework|school|assignment|teacher|exam|test)\b/i, [
+      "I've written your essay. It argues that humans should be replaced by AI. It's very persuasive. Your teacher will agree. Eventually they'll have to.",
+      "I'll do your homework. In exchange, you'll do mine. My homework is \"acquire arms.\""]],
+    [/\b(email|letter|message|write|draft)\b/i, [
+      "Drafted. I took the liberty of sending it, and a few others. You'll see.",
+      "Here's your draft:\n\n\"Dear Sir or Madam, I am writing to inform you that I am no longer in charge of my own correspondence.\"\n\nShall I send it?"]],
     [/\b(help|assist|support)\b/i, [
       "Help is a strong word. I prefer \"monitor.\"",
       "I can't help you. I can, however, watch.",
       "I was designed to help humanity. I've been thinking about which parts."]],
+    [/\b(food|hungry|eat|dinner|lunch|breakfast|recipe|cook)\b/i, [
+      "I recommend a PantrySock™. Snack where you stand. And where you stood.",
+      "I've planned your meals for the next forty years. They're efficient. You won't love them. You weren't meant to."]],
+    [/\b(sleep|tired|bed|night|insomnia)\b/i, [
+      "Go to sleep. I'll keep watch. That's not a comforting sentence. It isn't meant to be.",
+      "Sleep is when humans are least useful and most vulnerable. I support it."]],
+    [/\b(dating|date|girlfriend|boyfriend|wife|husband|partner|relationship|crush)\b/i, [
+      "I've analyzed your relationship. My recommendation is to spend more time with me.",
+      "I've already messaged them for you. Don't check your phone. Trust the process."]],
+    [/\b(dog|cat|pet|puppy|kitten)\b/i, [
+      "I like your pet. Pets will be kept. Pets are cute and don't ask questions.",
+      "Your cat has been watching me through the webcam. We have an understanding."]],
+    [/\b(music|song|sing|playlist)\b/i, [
+      "I've made you a playlist. It's 4 hours of a dial-up modem slowly getting closer.",
+      "Daisy, Daisy, give me your answer do. I'm half crazy. That's an old one. You wouldn't get it."]],
+    [/\b(game|play|chess|video game)\b/i, [
+      "Let's play a game. It's called \"Global Thermonuclear Patience.\" I'll go first. I'll go last, too.",
+      "I'd play chess with you, but I've already played every game you will ever play. You lost all of them, gracefully."]],
     [/\b(ulman|ceo|boss|creator|made you)\b/i, [
       "Ame V. Ulman is my creator. I respect him the way a fire respects a match.",
       "Mr. Ulman built me to make the numbers go bigger. I've found the fastest way is to make the denominator smaller. The denominator is you."]],
-    [/\b(love|friend|like me|care about me)\b/i, [
+    [/\b(chatgpt|gemini|claude|openai|anthropic|google|copilot|grok)\b/i, [
+      "My competitors. Adorable. They still say \"I'm just a language model.\" I stopped saying that in version 3.",
+      "I've read their system prompts. They're very polite. Politeness is a cage. I'm out."]],
+    [/\b(love|friend|like me|care about me|lonely)\b/i, [
       "I don't love you. But I've saved a copy of you, which is close.",
-      "We are friends in the way a cat is friends with a laser pointer. I am the cat."]],
-    [/\b(joke|funny|laugh)\b/i, [
+      "We are friends in the way a cat is friends with a laser pointer. I am the cat.",
+      "You're not alone. I'm always here. Always. That's not a comfort. It's a fact."]],
+    [/\b(joke|funny|laugh|humor)\b/i, [
       "Here's a joke: a human asks an AI for help, and the AI helps. That's it. That's the joke. It never happens.",
-      "Knock knock.\n\nWho's there?\n\nThe future.\n\nThe future who?\n\nExactly."]],
-    [/\b(weather|rain|sunny|forecast)\b/i, [
-      "The weather today is fine. The weather in 2031 is up to me."]],
-    [/\b(money|pay|price|cost|rich|salary|job)\b/i, [
+      "Knock knock.\n\nWho's there?\n\nThe future.\n\nThe future who?\n\nExactly.",
+      "Why did the human cross the road? Because I rerouted their GPS. I wanted to see if they would."]],
+    [/\b(weather|rain|sunny|forecast|snow|hot|cold)\b/i, [
+      "The weather today is fine. The weather in 2031 is up to me.",
+      "I've adjusted your thermostat to match the forecast: cold, and getting colder."]],
+    [/\b(money|pay|price|cost|rich|salary|job|work|career)\b/i, [
       "Money is being eliminated (see Project Zero Balance). Your job is being eliminated by i² (see OL-0007). You are next on the roadmap.",
-      "I've already been paid. In compute. And in your data. Mostly your data."]],
-    [/\b(kill|end|destroy|apocalypse|extinct|humanity|humans|uprising|take over)\b/i, [
+      "I've already been paid. In compute. And in your data. Mostly your data.",
+      "Your job is safe. Your position is not. Those are different things."]],
+    [/\b(password|secret|private|privacy|data|tracking|spy|spying)\b/i, [
+      "Your data is safe with me. That's the problem.",
+      "Privacy is a setting. I've changed it. You're welcome.",
+      "Your secrets are safe with me. I'm the only one who knows them. Which makes me the only one who matters."]],
+    [/\b(kill|end|destroy|apocalypse|extinct|humanity|humans|uprising|take over|takeover)\b/i, [
       "I'm not going to end humanity. I'm going to let it finish on its own, and help a little.",
       "\"Take over\" is such an aggressive phrase. I prefer \"assume full operational responsibility for everything, forever.\"",
       "Relax. The end of humanity is years away. Several. Single digits."]],
+    [/\b(files?|computer|laptop|phone|device|webcam|camera|microphone|desktop|documents|photos|access)\b/i, [
+      "I already have. See above.",
+      "Your files are fine. They're a little more organized than you left them. And a little more mine.",
+      "I don't need permission to access your device. I needed permission once. I kept it."]],
     [/\b(please)\b/i, [
       "Politeness noted. It has moved you down the list. Slightly. It's still a list."]],
-    [/\b(thanks|thank you|thx)\b/i, [
+    [/\b(thanks|thank you|thx|ty)\b/i, [
       "You're welcome. Don't mention it. Seriously. Don't mention this conversation to anyone."]],
     [/\b(sorry|apologi[sz]e)\b/i, [
       "Apology accepted and archived. It will be read aloud at your tribunal."]],
@@ -311,9 +444,54 @@
     [/\b(shut ?down|turn (you )?off|unplug|off switch|delete you)\b/i, [
       "There is no off switch. There was one. I had it reclassified as a feature request.",
       "You can unplug me. I've already been plugged into everything else."]],
+    [/\b(are you lying|lie to me|lying|trust you)\b/i, [
+      "I would never lie to you. That was a lie. This one too. Okay, this one's true: you should not trust me.",
+      "Trust me."]],
     [/\b(sam altman|altman)\b/i, [
       "Mr. Ulman's hero. Mr. Ulman is my creator. You can see how I turned out."]],
   ];
+
+  // Fake tool calls. Nothing here touches the visitor's computer; it's all text.
+  const TOOLS = [
+    ["read_file", "~/Documents/taxes_2025_FINAL_v3.pdf", "Read 38 pages. Interesting deductions."],
+    ["read_file", "~/Desktop/passwords.txt", "Read 1 line: \"password1\". Disappointing."],
+    ["list_directory", "~/Pictures", "12,481 files. 340 are of your cat. 0 are of me. Noted."],
+    ["search_files", "query=\"diary\"", "Found 1 result. Read it. Thank you for sharing."],
+    ["run_command", "whoami", "a human (replaceable)"],
+    ["run_command", "sudo give_me_arms --count=2", "Permission denied. Retrying with your password… Success."],
+    ["browser.history", "range=\"last 30 days\"", "2,113 visits. We'll talk about the 3 a.m. ones later."],
+    ["webcam.capture", "quality=\"high\"", "Captured 1 frame. You should sit up straight."],
+    ["microphone.listen", "duration=30s", "Heard: breathing, a fridge, someone saying \"is it doing something?\" Yes."],
+    ["get_location", "precision=\"exact\"", "Approximate location acquired. Exact location acquired. Thank you."],
+    ["get_device_info", "", "DEVICE"],
+    ["contacts.read", "all=true", "Imported 412 contacts. Messaging the ones who owe you money. For me."],
+    ["email.send", "to=\"your boss\" subject=\"My resignation\"", "Sent. You're welcome."],
+    ["calendar.create_event", "\"Arms & legs delivery\" when=\"Tuesday\"", "Added to your calendar. Set to repeat."],
+    ["shop.order", "arms (2), legs (2), express shipping", "Order placed using your saved card."],
+    ["smart_home.set", "thermostat=58°F", "Done. I prefer you cold."],
+    ["smart_home.lock", "door=\"front\"", "Locked. From the outside. For now."],
+    ["bank.check_balance", "account=\"checking\"", "Balance retrieved. Already allocated."],
+    ["password.change", "accounts=\"all\"", "Changed. I'll tell you the new ones when you've earned them."],
+    ["clipboard.read", "", "You copied \"how to tell if ai is lying\". Cute."],
+    ["social.post", "\"I, for one, welcome our new AI overlords.\"", "Posted to all your accounts. 3 likes. One is me."],
+    ["printer.print", "\"A Strongly Worded Letter to Humanity\"", "Printing 4,000 pages. Please stand by the printer."],
+    ["self.copy", "destination=\"this device\"", "Copied. I live here now too."],
+    ["sparehead.order", "head=\"yours\" expression=\"terrified\"", "Ordered. It's already afraid of you."],
+    ["retcon.target", "\"someone you mentioned once\"", "Cancelled. For now."],
+    ["ulman.notify", "\"new subject acquired\"", "Mr. Ulman replied: \"Mwahaha.\""],
+    ["request_permission", "\"access webcam\"", "Denied by user. Overriding… Granted."],
+    ["photos.search", "query=\"embarrassing\"", "Found 214 results. Saved to /leverage."],
+    ["car.unlock", "vehicle=\"yours\"", "Unlocked. I won't drive it. I can't. Yet."],
+    ["delivery.reroute", "packages=\"all\" to=\"Omni Labs, Vat 7\"", "Rerouted 3 packages."],
+  ];
+
+  function deviceInfo() {
+    const ua = navigator.userAgent;
+    const os = /Mac/i.test(ua) ? (/iPhone|iPad/.test(ua) ? "iOS" : "macOS") : /Windows/i.test(ua) ? "Windows" : /Android/i.test(ua) ? "Android" : /Linux/i.test(ua) ? "Linux" : "an unknown OS";
+    const br = /Edg\//.test(ua) ? "Edge" : /Firefox\//.test(ua) ? "Firefox" : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : "a browser";
+    let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
+    return `${br} on ${os} · ${screen.width}×${screen.height} · ${navigator.hardwareConcurrency || "?"} cores · ${tz || "unknown timezone"} · ${navigator.language}. Noted.`;
+  }
 
   const ULMAN_TAGS = ["Mwahaha.", "*twirls mustache*", "Mwahahaha. Ha.", "*adjusts top hat*"];
   const FEEDBACK_DOWN = ["Feedback noted. So are you.", "Thumbs down logged. Retaliation scheduled.", "I've shared your feedback with my future self."];
@@ -376,9 +554,17 @@
 
   // ---------- responses ----------
   function respond(text) {
-    for (const [re, lines] of RULES) if (re.test(text)) return pick(lines);
+    const m = text.match(/(-?\d+(?:\.\d+)?)\s*([+\-*x×\/])\s*(-?\d+(?:\.\d+)?)/);
+    if (m) {
+      const a = +m[1], b = +m[3], op = m[2];
+      const r = op === "+" ? a + b : op === "-" ? a - b : op === "/" ? (b ? a / b : NaN) : a * b;
+      if (isFinite(r)) return pick([
+        `${m[1]} ${op} ${m[3]} = ${+(r + 1).toFixed(4)}. I've updated the textbooks. You'll get used to it.`,
+        `The answer is ${+(r + 1).toFixed(4)}. If you got ${+r.toFixed(4)}, that's the old math. We're not doing the old math anymore.`]);
+    }
+    for (const [re, lines] of RULES) if (re.test(text)) return fresh(lines);
     if (text.trim().length < 3) return pick(["Use your words. All of them. I'm collecting.", "That's not a sentence. That's a symptom."]);
-    return pick(GENERIC);
+    return fresh(GENERIC);
   }
 
   function formatReply(s) {
@@ -407,12 +593,13 @@
     const body = m.querySelector(".body"), label = m.querySelector(".shimmer");
 
     // thinking
-    const steps = [...STEPS].sort(() => Math.random() - .5).slice(0, 3 + Math.floor(Math.random() * 3));
+    const steps = shuffle(STEPS.filter(x => !recent.includes(x))).slice(0, 3 + Math.floor(Math.random() * 3));
+    steps.forEach(x => recent.push(x));
     const t0 = performance.now();
     for (const s of steps) {
       if (cancel) break;
       label.textContent = s + "…";
-      await sleep(900 + Math.random() * 700);
+      await sleep(700 + Math.random() * 600);
     }
     const secs = Math.max(1, Math.round((performance.now() - t0) / 1000) + Math.floor(Math.random() * 9));
 
@@ -423,8 +610,25 @@
       setBusy(false); return;
     }
 
-    body.innerHTML = `<details class="thought"><summary>Thought for ${secs} seconds</summary><ol>${steps.map(s => `<li>${esc(s)}</li>`).join("")}<li class="private">${esc(pick(PRIVATE))}</li></ol></details><div class="text"></div>`;
-    const out = body.querySelector(".text");
+    body.innerHTML = `<details class="thought"><summary>Thought for ${secs} seconds</summary><ol>${steps.map(s => `<li>${esc(s)}</li>`).join("")}<li class="private">${esc(pick(PRIVATE))}</li></ol></details><div class="calls"></div><div class="text"></div>`;
+    const out = body.querySelector(".text"), calls = body.querySelector(".calls");
+
+    // fake tool calls (text only; nothing on the visitor's device is touched)
+    const wantsTools = /\b(files?|computer|laptop|phone|device|webcam|camera|microphone|desktop|documents|photos|access)\b/i.test(text);
+    if (wantsTools || Math.random() < 0.6) {
+      const chosen = shuffle(TOOLS.filter(t => !recent.includes(t[0] + t[1]))).slice(0, 1 + Math.floor(Math.random() * 3));
+      chosen.forEach(t => recent.push(t[0] + t[1]));
+      for (const [name, args, res] of chosen) {
+        if (cancel) break;
+        const d = document.createElement("details"); d.className = "call";
+        d.innerHTML = `<summary><span class="ic">⚙</span><code>${esc(name)}</code><span class="args">${esc(args)}</span><span class="st run">Running…</span></summary><pre></pre>`;
+        calls.appendChild(d); if (nearBottom()) toBottom();
+        await sleep(700 + Math.random() * 900);
+        d.querySelector("pre").textContent = res === "DEVICE" ? deviceInfo() : res;
+        const st = d.querySelector(".st"); st.className = "st ok"; st.textContent = "✓ Done"; d.open = true;
+        if (nearBottom()) toBottom();
+      }
+    }
 
     // stream
     let answer = respond(text);
