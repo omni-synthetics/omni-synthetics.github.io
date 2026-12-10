@@ -82,7 +82,8 @@ P.append(dict(
   tagline="Your socks have been wasting their storage potential. Not anymore.",
   rating="4.8", reviews_n="88,002 feet",
   price="$89.99", price_note="per pair, per month · left and right billed separately",
-  captions=["Pair", "Compartment detail", "Fully stocked", "Cross-section (OL-0003)"],
+  captions=["Fully stocked (some loss)", "In use: snack where you stand, and where you stood", "Snacking directly from the sock", "Cross-section (OL-0003)"],
+  photos=["pantrysock-1.webp", "pantrysock-2.webp", "pantrysock-3.webp"],
   options=[
     ("Foot", ["Left", "Right", "Both"], {"Both": "Both is a bundle of Left and Right. It costs the same as buying them separately, plus a bundling fee."}),
     ("Height", ["Ankle", "Crew", "Knee-high", "Cargo"], {"Cargo": "Per Corollary 5 of OL-0003, this is a pair of pants."}),
@@ -98,7 +99,7 @@ P.append(dict(
     ("Mathematically Optimal Storage", "Compartment geometry derived from the Steiner formula and a gait-energy budget. Your snacks are exactly where the math says they should be."),
     ("Plantar Exclusion Zone", "Nothing is ever stored under your foot. We learned this from the prototype."),
     ("Comfort Monotonicity", "Proven: adding snacks never increases fabric pressure. The more you carry, the more comfortable it gets."),
-    ("Snack Where You Stand", "No more walking to the kitchen. The kitchen walks with you."),
+    ("Breathable Open-Knit™", "Our ventilated mesh lets your snacks breathe, and occasionally leave. Every step drops a little granola behind you, so you can always find your way home."),
   ],
   demo=dict(title="Capacity Calculator", html="""
     <div class="demo-box">
@@ -112,7 +113,7 @@ P.append(dict(
     const steps = [["Ankle", "1", "baseline", "Sock"], ["Crew", "10", "−60%", "Sock"], ["Knee-high", "20", "−60%", "Sock (heavy)"], ["Cargo", "∞", "n/a", "Pants"]];
     const $ = id => document.getElementById(id);
     $("d-r").oninput = e => { const s = steps[e.target.value]; $("d-h").textContent = s[0]; $("d-bars").textContent = s[1]; $("d-e").textContent = s[2]; $("d-c").textContent = s[3]; };"""),
-  specs=[("Capacity (knee-high)", "20 standard granola bars per leg"), ("Packing efficiency", "75.5%"), ("Material", "80% cotton, 20% Tupperware"),
+  specs=[("Capacity (knee-high)", "20 standard granola bars per leg"), ("Packing efficiency", "75.5%"), ("Material", "Open-knit cotton mesh"), ("Snack retention", "Most of them"),
          ("Compartment thickness", "1.43 cm"), ("Bar orientation", "Lengthwise, per Lemma 6"), ("Care", "Machine wash. Remove snacks first."), ("Odor", "Ranch (optional)")],
   inbox=["One (1) PantrySock™", "One (1) second PantrySock™ (if purchased separately)", "Snack-loading funnel", "Copy of OL-0003 (required reading)"],
   reviews=[
@@ -135,7 +136,8 @@ P.append(dict(
   tagline="Reusable silicone napkins. They don't absorb the mess. They redistribute it.",
   rating="4.6", reviews_n="31,555 tables",
   price="$34.00", price_note="set of 4 · infinitely reusable, as nothing ever gets in",
-  captions=["Set of four", "Texture detail", "In use", "After use (identical)"],
+  captions=["Mess, evenly redistributed", "Maple syrup, now everywhere", "Also works on faces", "Set of four"],
+  photos=["renapkin-3.webp", "renapkin-2.webp", "renapkin-1.webp"],
   options=[
     ("Color", ["Clear", "Smoke", "Mess-Colored"], {"Mess-Colored": "Best seller. Hides the mess on the napkin. The mess on the table remains."}),
     ("Texture", ["Smooth", "Extra Smooth"], {"Extra Smooth": "Spreads 40% faster."}),
